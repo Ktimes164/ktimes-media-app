@@ -722,7 +722,7 @@
     "wa_comm": "https://whatsapp.com/channel/0029VbBHwQeJUM2bMZhppY1D",
     "wa_chan": "https://wa.me/919422337471",
     "yt": "https://youtube.com/@ktimesofficial4262?si=CpTXJhcvtCxn23uI",
-    "insta": "https://www.instagram.com/ktimes_media_?igsi=dzdhcnB3bm5mZzE3",
+    "insta": "https://www.instagram.com/ktimes_media_05?knvt=MWhqZnFjcmE1bnczag==",
     "fb": "https://www.facebook.com/share/19f2cEgqQU/",
     "linkedin": "https://www.linkedin.com/in/sudhirnemane-ktimesmedia",
     "x": "https://x.com/NemaneKtimes"
@@ -1580,12 +1580,36 @@
       return 'link';
     }
 
+    function normalizeUrl(url, platform) {
+      let u = (url || '').trim();
+      if (!u) return '';
+      if (u.startsWith('@')) {
+        const handle = u.slice(1);
+        if (platform === 'insta') return 'https://www.instagram.com/' + handle + '/';
+        if (platform === 'yt') return 'https://www.youtube.com/@' + handle;
+      }
+      if (!/^https?:\/\//i.test(u)) {
+        u = 'https://' + u;
+      }
+      return u;
+    }
+
     function extractYouTubeId(url) {
       if (!url) return '';
       if (url.includes('youtu.be/')) return url.split('youtu.be/')[1].split(/[?&#/]/)[0];
       if (url.includes('watch?v=')) return url.split('watch?v=')[1].split(/[?&#/]/)[0];
       if (url.includes('shorts/')) return url.split('shorts/')[1].split(/[?&#/]/)[0];
       if (url.includes('embed/')) return url.split('embed/')[1].split(/[?&#/]/)[0];
+      return '';
+    }
+
+    function extractInstagramEmbedUrl(url) {
+      if (!url) return '';
+      const m = url.match(/instagram\.com\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/i);
+      if (m) {
+        const kind = m[1].toLowerCase() === 'reels' ? 'reel' : m[1].toLowerCase();
+        return `https://www.instagram.com/${kind}/${m[2]}/embed`;
+      }
       return '';
     }
 
@@ -1609,6 +1633,25 @@
           <div class="w-full aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center p-2">
             <img src="${escapeHtml(url)}" alt="Sample Preview" loading="lazy" class="max-h-full max-w-full object-contain rounded-lg shadow-sm">
           </div>
+        `;
+      }
+      if (type === 'instagram') {
+        const igEmbed = extractInstagramEmbedUrl(url);
+        if (igEmbed) {
+          return `
+            <div class="space-y-1.5">
+              <div class="w-full aspect-[4/5] max-h-[340px] rounded-xl overflow-hidden bg-slate-100 border border-pink-200 shadow-inner">
+                <iframe class="w-full h-full border-0" loading="lazy" src="${escapeHtml(igEmbed)}" allowtransparency="true" allowfullscreen></iframe>
+              </div>
+              <a href="${escapeHtml(normalizeUrl(url, 'insta'))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-pink-600 font-bold hover:underline">Instagram वर पहा ↗</a>
+            </div>
+          `;
+        }
+        return `
+          <a href="${escapeHtml(normalizeUrl(url, 'insta'))}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-8 rounded-xl bg-gradient-to-r from-amber-50 via-rose-50 to-purple-50 hover:opacity-90 border border-pink-200 text-xs text-pink-700 font-bold transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Instagram वर पहा ↗</span>
+          </a>
         `;
       }
       if (type === 'audio') {
@@ -2342,15 +2385,16 @@
 
       // Social Links
       document.getElementById('saveSocialsBtn').addEventListener('click', () => {
-        appData.socials.wa_comm = document.getElementById('link_wa_comm').value.trim();
-        appData.socials.wa_chan = document.getElementById('link_wa_chan').value.trim();
-        appData.socials.yt = document.getElementById('link_yt').value.trim();
-        appData.socials.insta = document.getElementById('link_insta').value.trim();
-        appData.socials.fb = document.getElementById('link_fb').value.trim();
+        appData.socials.wa_comm = normalizeUrl(document.getElementById('link_wa_comm').value);
+        appData.socials.wa_chan = normalizeUrl(document.getElementById('link_wa_chan').value);
+        appData.socials.yt = normalizeUrl(document.getElementById('link_yt').value, 'yt');
+        appData.socials.insta = normalizeUrl(document.getElementById('link_insta').value, 'insta');
+        appData.socials.fb = normalizeUrl(document.getElementById('link_fb').value);
+        populateAdminForms();
         persistAppData();
         renderSocialIconsBar();
         safeLucide();
-        showToast('सर्व सोशल लिंक्स सेव्ह झाल्या! ✓');
+        showToast('सर्व सोशल लिंक्स सेव्ह झाल्या! (पर्मनंट सेव्हसाठी index.html डाउनलोड करा) ✓');
       });
 
       // Publish, Backup, PIN, Reset
