@@ -2,64 +2,124 @@
 <html lang="mr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  
-  <title>Ktimes Media | Official Audio & Video Production</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ktimes Media | Official Audio &amp; Video Production</title>
   <meta name="description" content="के टाईम्स मिडिया - व्यावसायिक ऑडिओ, 4K व्हिडिओ जाहिराती, व्हॉईस ओव्हर आणि जिंगल्स स्टुडिओ. हमेशा समय के साथ..!">
-  
+
+  <!-- PWA & Mobile App Meta -->
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Ktimes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ktimes Media">
   <meta name="theme-color" content="#dc2626">
 
-  <!-- Professional Open Graph Default Previews -->
+  <!-- Open Graph Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ktimes-media-app.vercel.app/">
   <meta property="og:title" content="Ktimes Media | हमेशा समय के साथ..!">
   <meta property="og:description" content="व्यावसायिक ऑडिओ, 4K व्हिडिओ जाहिराती व जिंगल्स स्टुडिओ. साखरवाडी (फलटण). संपर्क: 9422337471">
   <meta property="og:image" content="https://i.postimg.cc/1RvXL4Wc/pha-sa-ta-va-hala-ophara-30-da-sa-ka-u-ta-(1).png">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
+  <!-- Pinned CDN Libraries -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800;900&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Rock-Solid Fallback & Core CSS (Guarantees PC & Mobile PWA never break even on slow/offline CDN) -->
   <style>
-    * { font-family: 'Mukta', 'Baloo 2', sans-serif; -webkit-tap-highlight-color: transparent; }
-    .heading-font, .baloo-k { font-family: 'Baloo 2', sans-serif; }
-    
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Mukta', 'Baloo 2', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; }
+    img, svg { max-width: 100%; height: auto; }
+    .heading-font, .baloo-k { font-family: 'Baloo 2', 'Mukta', sans-serif; }
+
+    /* Explicit SVG sizing guard so PC PWA never shows giant black circles */
+    .ktimes-logo-sm { width: 38px; height: 38px; flex-shrink: 0; display: inline-block; }
+    .ktimes-logo-lg { width: 88px; height: 88px; display: inline-block; }
+    .ktimes-clock-logo {
+      filter: drop-shadow(0 4px 10px rgba(220, 38, 38, 0.28));
+    }
+    .icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
+    .icon-md { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* Splash Screen */
     #splash-screen {
       position: fixed; inset: 0; z-index: 9999; background: #ffffff;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      animation: dismissSplash 0.5s ease 1.2s forwards;
+      animation: dismissSplash 0.45s ease 0.9s forwards;
       pointer-events: none;
     }
     @keyframes dismissSplash { to { opacity: 0; visibility: hidden; } }
-    
-    .ktimes-clock-logo {
-      display: inline-block;
-      filter: drop-shadow(0 4px 10px rgba(220, 38, 38, 0.3));
+
+    /* Fallback layout utilities in case Tailwind CDN is delayed/offline */
+    .kt-container { max-width: 1180px; margin-left: auto; margin-right: auto; width: 100%; }
+    .kt-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
     }
-    .heart-btn:active { transform: scale(1.3); }
+    .kt-header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 16px;
+    }
+    .kt-grid {
+      display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px;
+    }
+    @media (min-width: 768px) {
+      .kt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .kt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .kt-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      padding: 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kt-card:hover {
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+      transform: translateY(-2px);
+    }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    .heart-btn:active { transform: scale(1.25); }
+    @keyframes spinIcon { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spinning { animation: spinIcon 0.7s linear infinite; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .toast-anim { animation: slideUp 0.25s ease forwards; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col pb-24 md:pb-8">
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col pb-24 md:pb-10">
 
-  <!-- 1. SPLASH SCREEN (OFFICIAL CLOCK LOGO) -->
+  <!-- 1. SPLASH SCREEN -->
   <div id="splash-screen">
-    <div class="ktimes-clock-logo w-24 h-24 mb-3 animate-pulse">
-      <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <div class="ktimes-clock-logo ktimes-logo-lg mb-3">
+      <svg width="88" height="88" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
         <circle cx="100" cy="100" r="100" fill="#E50914" />
-        <!-- 12 o'clock double tick -->
         <rect x="94" y="0" width="4.5" height="18" rx="2" fill="#ffffff" />
         <rect x="101.5" y="0" width="4.5" height="18" rx="2" fill="#ffffff" />
-        <!-- 3, 6, 9 o'clock ticks -->
         <rect x="182" y="96" width="18" height="8" rx="4" fill="#ffffff" />
         <rect x="96" y="182" width="8" height="18" rx="4" fill="#ffffff" />
         <rect x="0" y="96" width="18" height="8" rx="4" fill="#ffffff" />
-        <!-- Intermediate ticks -->
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(30 100 100)" />
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(60 100 100)" />
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(120 100 100)" />
@@ -68,7 +128,6 @@
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(240 100 100)" />
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(300 100 100)" />
         <rect x="97" y="5" width="5.5" height="12" rx="2" fill="#ffffff" transform="rotate(330 100 100)" />
-        <!-- Stylized Bold K -->
         <path d="M 62 44 C 58 44 54 47 54 52 L 54 148 C 54 153 58 156 63 156 L 79 156 C 84 156 87 153 87 148 L 87 108 L 118 152 C 121 156 125 157 130 157 L 151 157 C 158 157 161 150 156 144 L 119 96 L 152 56 C 156 50 152 44 145 44 L 126 44 C 122 44 118 46 115 50 L 87 87 L 87 52 C 87 47 84 44 79 44 Z" fill="#ffffff" />
       </svg>
     </div>
@@ -78,12 +137,12 @@
     </div>
   </div>
 
-  <!-- 2. MAIN HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="ktimes-clock-logo w-9 h-9 shrink-0">
-          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+  <!-- 2. MAIN HEADER (Responsive PC + Mobile) -->
+  <header class="kt-header">
+    <div class="kt-container kt-header-inner">
+      <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left bg-transparent border-0 p-0">
+        <div class="ktimes-clock-logo ktimes-logo-sm">
+          <svg width="38" height="38" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <circle cx="100" cy="100" r="100" fill="#E50914" />
             <rect x="94" y="0" width="4.5" height="18" rx="2" fill="#ffffff" />
             <rect x="101.5" y="0" width="4.5" height="18" rx="2" fill="#ffffff" />
@@ -102,25 +161,35 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold leading-none">
-            <span class="text-red-600">Ktimes</span> <span class="text-slate-950">Media</span>
+          <h1 class="text-base sm:text-lg font-bold leading-none m-0">
+            <span id="headerNameRed" class="text-red-600">Ktimes</span> <span id="headerNameDark" class="text-slate-950">Media</span>
           </h1>
-          <p class="text-[9px] font-semibold text-slate-500 tracking-wide mt-0.5">Audio & Video Production Studio</p>
+          <p id="headerTagline" class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide mt-0.5 m-0">Audio &amp; Video Production Studio</p>
         </div>
-      </a>
+      </button>
 
-      <div class="flex items-center gap-2">
-        <button id="pwaInstallBtn" onclick="installKtimesApp()" class="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-sm transition animate-bounce">
+      <!-- Desktop Search Bar -->
+      <div class="hidden md:flex items-center flex-1 max-w-sm mx-4 relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none"></i>
+        <input type="text" id="desktopSearchInput" placeholder="जाहिरात, जिंगल किंवा लोगो शोधा..." class="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-100 border border-slate-200 rounded-xl focus:bg-white focus:border-red-500 outline-none transition">
+        <button type="button" id="desktopSearchClear" class="hidden absolute right-2.5 text-slate-400 hover:text-slate-700 bg-transparent border-0 p-0">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Action Buttons: Direct Install, Refresh, Admin -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="pwaInstallBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition border-0">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>इन्स्टॉल</span>
+          <span id="pwaInstallBtnText">इंस्टॉल</span>
         </button>
 
-        <button onclick="triggerAppUpdate()" title="रिफ्रेश करा" class="flex items-center gap-1 p-1.5 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-200">
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-red-600"></i>
+        <button type="button" id="appRefreshBtn" title="अ‍ॅप रिफ्रेश करा" class="flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition border border-slate-200">
+          <i id="refreshBtnIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5 text-red-600"></i>
           <span class="hidden sm:inline text-[11px]">रिफ्रेश</span>
         </button>
 
-        <button onclick="openAdminModal()" class="flex items-center gap-1 px-3 py-1.5 bg-red-700 hover:bg-red-800 text-white rounded-lg text-xs font-semibold shadow-sm transition">
+        <button type="button" id="openAdminBtn" class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 bg-red-700 hover:bg-red-800 text-white rounded-xl text-xs font-semibold shadow-sm transition border-0">
           <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
         </button>
@@ -129,876 +198,1538 @@
 
     <!-- 3. SOCIAL ICONS + LOCATION BAR -->
     <div class="border-t border-slate-100 bg-slate-50/90 px-4 py-1.5">
-      <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 overflow-x-auto scrollbar-none" id="socialIconsBar"></div>
+      <div class="kt-container flex items-center justify-between gap-2 overflow-x-auto scrollbar-none" id="socialIconsBar"></div>
     </div>
   </header>
 
   <!-- 4. FESTIVAL OFFER BANNER -->
-  <section class="max-w-6xl mx-auto px-4 pt-3 pb-1 w-full" id="offerBannerSection"></section>
+  <section class="kt-container px-4 pt-3 pb-1" id="offerBannerSection"></section>
 
-  <!-- 5. CATEGORIES BAR -->
-  <section class="max-w-6xl mx-auto px-4 pt-2 pb-1 w-full">
-    <div class="bg-white p-2 rounded-2xl border-2 border-red-500/20 shadow-sm">
+  <!-- 5. MOBILE SEARCH + SORT + CATEGORIES BAR -->
+  <section class="kt-container px-4 pt-2 pb-1 space-y-2">
+    <div class="flex items-center gap-2">
+      <div class="relative flex-1 md:hidden">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input type="text" id="mobileSearchInput" placeholder="सॅम्पल शोधा (उदा. जिंगल, ज्वेलर्स)..." class="w-full pl-9 pr-8 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:border-red-500 outline-none shadow-sm">
+        <button type="button" id="mobileSearchClear" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 bg-transparent border-0 p-0">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-2 w-auto md:w-full">
+        <div class="hidden md:flex items-center gap-2 text-xs text-slate-500 font-semibold">
+          <span id="samplesCountBadge" class="bg-red-50 text-red-700 border border-red-200 px-2.5 py-1 rounded-lg font-bold">0 सॅम्पल्स</span>
+          <span id="activeFilterLabel">सर्व कॅटेगरी</span>
+        </div>
+        <select id="sortSamplesSelect" class="text-xs font-semibold bg-white border border-slate-200 text-slate-700 rounded-xl px-3 py-2 outline-none focus:border-red-500 shadow-sm">
+          <option value="default">क्रमवारी: डिफॉल्ट</option>
+          <option value="views">सर्वाधिक पाहिलेले</option>
+          <option value="likes">सर्वाधिक पसंतीचे</option>
+          <option value="newest">नवीन आधी</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bg-white p-2 rounded-2xl border border-red-500/20 shadow-sm">
       <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none" id="categoryTabsContainer"></div>
     </div>
   </section>
 
   <!-- 6. SAMPLES SHOWCASE -->
-  <main class="max-w-6xl mx-auto px-4 py-3 w-full flex-grow">
-    <div id="samplesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"></div>
-    
-    <div id="emptyState" class="hidden text-center py-16">
+  <main class="kt-container px-4 py-3 flex-grow">
+    <div id="samplesGrid" class="kt-grid items-stretch"></div>
+
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200">
       <i data-lucide="film" class="w-12 h-12 text-slate-300 mx-auto mb-2"></i>
-      <h3 class="text-sm font-semibold text-slate-700">या कॅटेगरीमध्ये सध्या सॅम्पल उपलब्ध नाही</h3>
-      <p class="text-xs text-slate-400 mt-0.5">Admin पॅनलमधून नवीन सॅम्पल जोडा.</p>
+      <h3 class="text-sm font-bold text-slate-700">या शोधामध्ये किंवा कॅटेगरीमध्ये सॅम्पल उपलब्ध नाही</h3>
+      <p class="text-xs text-slate-500 mt-1">दुसरी कॅटेगरी निवडा किंवा Admin पॅनलमधून नवीन सॅम्पल जोडा.</p>
+      <button type="button" id="resetFilterBtn" class="mt-3 px-4 py-1.5 bg-red-600 text-white rounded-xl text-xs font-bold border-0">सर्व सॅम्पल्स पहा</button>
     </div>
   </main>
 
   <!-- 7. CLIENT TESTIMONIALS -->
-  <section class="max-w-6xl mx-auto px-4 py-6 w-full">
+  <section class="kt-container px-4 py-6">
     <div class="bg-gradient-to-r from-slate-900 to-red-950 rounded-2xl p-6 text-white shadow-xl space-y-4">
       <div class="text-center space-y-1">
-        <span class="bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">⭐ ग्राहक अनुभव</span>
+        <span class="bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">★ ग्राहक अनुभव</span>
         <h3 class="baloo-k text-xl md:text-2xl font-bold">आमच्या ग्राहकांचे काय म्हणणे आहे?</h3>
         <p class="text-xs text-slate-300">महाराष्ट्रभरातील व्यापारी आणि ब्रँड्सचा विश्वासाचा ब्रँड</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 space-y-2">
-          <div class="text-yellow-400">★★★★★</div>
-          <p class="text-xs text-slate-200">"के टाईम्स मिडियाने आमच्या ज्वेलरी शॉपसाठी केलेली फेस्टिव्हल टीव्ही जाहिरात खूपच भारी झाली."</p>
-          <div class="text-[11px] font-bold text-red-400">— गणेश ज्वेलर्स, फलटण</div>
-        </div>
-
-        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 space-y-2">
-          <div class="text-yellow-400">★★★★★</div>
-          <p class="text-xs text-slate-200">"रेडिओ स्टाईल जिंगल आणि व्हॉईस ओव्हरचा दर्जा एकदम प्रोफेशनल आहे. सुधीरजींचे काम अप्रतिम!"</p>
-          <div class="text-[11px] font-bold text-red-400">— रोहन शेळके, ऑटोमोबाईल डिस्ट्रीब्यूटर</div>
-        </div>
-
-        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 space-y-2">
-          <div class="text-yellow-400">★★★★★</div>
-          <p class="text-xs text-slate-200">"सिनेमॅटिक 3D लोगो आणि AI व्हिडिओ जाहिरातींमुळे आमच्या ब्रँडची बाजारपेठेत वेगळी ओळख निर्माण झाली."</p>
-          <div class="text-[11px] font-bold text-red-400">— स्वराज पैठणी, सातारा</div>
-        </div>
-      </div>
+      <div id="testimonialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2"></div>
     </div>
   </section>
 
+  <!-- FOOTER (Desktop + Mobile) -->
+  <footer class="kt-container px-4 pb-6 text-center text-xs text-slate-500">
+    <div class="border-t border-slate-200 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span id="footerBrandText">© Ktimes Media — साखरवाडी (फलटण). हमेशा समय के साथ..!</span>
+      <div class="flex items-center gap-3">
+        <button type="button" id="footerInstallBtn" class="text-emerald-700 font-bold hover:underline bg-transparent border-0 p-0">App इंस्टॉल करा</button>
+        <span>•</span>
+        <button type="button" id="footerShareAppBtn" class="text-red-600 font-bold hover:underline bg-transparent border-0 p-0">App लिंक शेअर करा</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING ONE-CLICK INSTALL BANNER (Appears automatically when native PWA install is ready) -->
+  <div id="floatingInstallBanner" class="hidden fixed bottom-16 md:bottom-5 left-3 right-3 md:left-auto md:right-5 md:w-96 z-40 bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl border border-emerald-500/40 flex items-center justify-between gap-3 toast-anim">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shrink-0 font-black text-lg">K</div>
+      <div class="min-w-0">
+        <p class="text-xs font-bold truncate m-0">Ktimes Media App इंस्टॉल करा</p>
+        <p class="text-[11px] text-slate-300 truncate m-0">1 क्लिकमध्ये मोबाईल व पीसीवर सेव्ह करा</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" id="bannerInstallActionBtn" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl border-0">इंस्टॉल</button>
+      <button type="button" id="bannerInstallCloseBtn" class="p-1.5 text-slate-400 hover:text-white bg-transparent border-0">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
   <!-- 8. MOBILE BOTTOM NAV -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around text-[10px] font-semibold text-slate-600 shadow-lg">
-    <button onclick="filterCategoryBySlug('ऑडिओ')" class="flex flex-col items-center gap-0.5 text-slate-700">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around text-[10px] font-semibold text-slate-600 shadow-lg">
+    <button type="button" data-nav-slug="ऑडिओ" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-700 bg-transparent border-0">
       <i data-lucide="mic" class="w-5 h-5 text-red-600"></i>
       <span>ऑडिओ</span>
     </button>
-    <button onclick="filterCategoryBySlug('व्हिडिओ')" class="flex flex-col items-center gap-0.5 text-slate-700">
+    <button type="button" data-nav-slug="व्हिडिओ" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-700 bg-transparent border-0">
       <i data-lucide="video" class="w-5 h-5 text-purple-600"></i>
       <span>व्हिडिओ</span>
     </button>
-    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center gap-0.5 text-red-600 font-bold scale-110">
+    <button type="button" id="bottomNavHomeBtn" class="flex flex-col items-center gap-0.5 text-red-600 font-bold bg-transparent border-0">
       <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md">
         <i data-lucide="home" class="w-4 h-4"></i>
       </div>
       <span>होम</span>
     </button>
-    <button onclick="filterCategoryBySlug('जिंगल्स')" class="flex flex-col items-center gap-0.5 text-slate-700">
+    <button type="button" data-nav-slug="जिंगल्स" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-700 bg-transparent border-0">
       <i data-lucide="sparkles" class="w-5 h-5 text-amber-500"></i>
       <span>जिंगल्स</span>
     </button>
-    <a href="tel:9422337471" class="flex flex-col items-center gap-0.5 text-emerald-600">
+    <a id="bottomCallLink" href="tel:9422337471" class="flex flex-col items-center gap-0.5 text-emerald-600">
       <i data-lucide="phone-call" class="w-5 h-5"></i>
       <span>कॉल करा</span>
     </a>
-  </div>
+  </nav>
 
-  <!-- 9. UNIVERSAL SHARE MODAL -->
-  <div id="shareModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-5 border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between border-b pb-2">
-        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-          <i data-lucide="share-2" class="w-4 h-4 text-red-600"></i>
-          <span>सोशल मीडियावर शेअर करा</span>
-        </h3>
-        <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-700">
+  <!-- 9. SMART INSTALL MODAL (Smart Fallback for WhatsApp In-App Browser, iOS Safari, or Desktop) -->
+  <div id="installModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-600 text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5"></i>
+          <h3 class="font-bold text-sm m-0">Ktimes Media App डायरेक्ट इंस्टॉल</h3>
+        </div>
+        <button type="button" id="closeInstallModalBtn" class="text-white/80 hover:text-white bg-transparent border-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
+      <div id="installModalBody" class="p-5 space-y-4 text-xs text-slate-700"></div>
+    </div>
+  </div>
 
-      <p id="shareModalTitle" class="text-xs text-slate-600 font-medium line-clamp-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100"></p>
-
+  <!-- 10. UNIVERSAL SHARE MODAL -->
+  <div id="shareModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-5 border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-sm text-slate-900 flex items-center gap-1.5 m-0">
+          <i data-lucide="share-2" class="w-4 h-4 text-red-600"></i>
+          <span>सोशल मीडियावर शेअर करा</span>
+        </h3>
+        <button type="button" id="closeShareModalBtn" class="text-slate-400 hover:text-slate-700 bg-transparent border-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="shareModalTitle" class="text-xs text-slate-600 font-medium bg-slate-50 p-2.5 rounded-lg border border-slate-100 m-0"></p>
       <div class="grid grid-cols-4 gap-2.5 py-1">
         <a id="shareWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">
           <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92z"/></svg>
+            <svg width="16" height="16" class="fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92z"/></svg>
           </div>
           <span class="text-[10px] font-bold">WhatsApp</span>
         </a>
-
         <a id="shareTgBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 transition">
           <div class="w-8 h-8 rounded-full bg-[#0088cc] text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.88 7.97-3.44 3.79-1.58 4.58-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.22z"/></svg>
+            <svg width="16" height="16" class="fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.49-.42-1.43-.88.03-.24.37-.49 1.02-.75 3.98-1.73 6.64-2.88 7.97-3.44 3.79-1.58 4.58-1.86 5.1-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.22z"/></svg>
           </div>
           <span class="text-[10px] font-bold">Telegram</span>
         </a>
-
         <a id="shareFbBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
           <div class="w-8 h-8 rounded-full bg-[#1877F2] text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg width="16" height="16" class="fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </div>
           <span class="text-[10px] font-bold">Facebook</span>
         </a>
-
         <a id="shareXBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 transition">
           <div class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center shadow-sm">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </div>
           <span class="text-[10px] font-bold">X</span>
         </a>
-
         <a id="shareInBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
           <div class="w-8 h-8 rounded-full bg-[#0A66C2] text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <svg width="16" height="16" class="fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </div>
           <span class="text-[10px] font-bold">LinkedIn</span>
         </a>
-
-        <a id="shareInstaBtn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 transition">
-          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-sm">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </div>
-          <span class="text-[10px] font-bold">Instagram</span>
-        </a>
-
         <a id="shareMailBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 transition">
           <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="mail" class="w-4 h-4"></i>
           </div>
           <span class="text-[10px] font-bold">Email</span>
         </a>
-
         <a id="shareSmsBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 transition">
           <div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="message-square" class="w-4 h-4"></i>
           </div>
-          <span class="text-[10px] font-bold">Message</span>
+          <span class="text-[10px] font-bold">SMS</span>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 10. ADMIN MODAL -->
-  <div id="adminModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden border border-red-200 max-h-[92vh] flex flex-col">
-      <div class="bg-red-700 text-white p-4 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2">
-          <div class="w-6 h-6 shrink-0">
-            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="100" cy="100" r="100" fill="#ffffff" />
-              <path d="M 62 44 C 58 44 54 47 54 52 L 54 148 C 54 153 58 156 63 156 L 79 156 C 84 156 87 153 87 148 L 87 108 L 118 152 C 121 156 125 157 130 157 L 151 157 C 158 157 161 150 156 144 L 119 96 L 152 56 C 156 50 152 44 145 44 L 126 44 C 122 44 118 46 115 50 L 87 87 L 87 52 C 87 47 84 44 79 44 Z" fill="#E50914" />
-            </svg>
+        <button type="button" id="shareCopyBtn" class="flex flex-col items-center gap-1 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition border-0">
+          <div class="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="copy" class="w-4 h-4"></i>
           </div>
-          <h3 class="font-bold text-base">Ktimes Admin Dashboard</h3>
-        </div>
-        <button onclick="closeAdminModal()" class="text-white hover:text-red-200">
-          <i data-lucide="x" class="w-5 h-5"></i>
+          <span class="text-[10px] font-bold">कॉपी</span>
         </button>
       </div>
+    </div>
+  </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
-        <div id="adminLockScreen" class="space-y-3 py-4 text-center">
-          <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-2">
-            <i data-lucide="lock" class="w-6 h-6"></i>
+  <!-- 11. ADVANCED ZERO-DATABASE ADMIN PANEL MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden border border-red-200 max-h-[94vh] flex flex-col">
+      <!-- Admin Header -->
+      <div class="bg-gradient-to-r from-red-700 to-slate-900 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <svg width="26" height="26" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="100" fill="#ffffff" />
+            <path d="M 62 44 C 58 44 54 47 54 52 L 54 148 C 54 153 58 156 63 156 L 79 156 C 84 156 87 153 87 148 L 87 108 L 118 152 C 121 156 125 157 130 157 L 151 157 C 158 157 161 150 156 144 L 119 96 L 152 56 C 156 50 152 44 145 44 L 126 44 C 122 44 118 46 115 50 L 87 87 L 87 52 C 87 47 84 44 79 44 Z" fill="#E50914" />
+          </svg>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base leading-tight m-0">Ktimes Pro Admin Panel</h3>
+            <p class="text-[10px] text-red-200 m-0">Zero-Database Mode • Vercel Ready</p>
           </div>
-          <p class="text-xs text-slate-600 font-medium">ॲडमिन पिन टाका:</p>
-          <input type="password" id="adminPinInput" placeholder="••••" maxlength="8" class="w-48 mx-auto px-4 py-2 border-2 border-slate-300 rounded-xl text-center text-xl font-bold tracking-widest outline-none focus:border-red-600 block">
-          <button onclick="verifyAdminPin()" class="w-full py-2.5 bg-red-700 hover:bg-red-800 text-white rounded-xl font-bold text-xs transition shadow-md">
-            लॉगिन करा
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="adminQuickPublishTopBtn" class="hidden px-2.5 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-[11px] font-bold border-0 flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">index.html डाउनलोड</span>
+          </button>
+          <button type="button" id="closeAdminModalBtn" class="text-white/80 hover:text-white bg-transparent border-0 p-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
+      </div>
 
-        <div id="adminUnlockedArea" class="hidden space-y-4 text-xs">
-          <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
-            <label class="font-bold text-amber-950 uppercase block">कॅटेगरी मॅनेजमेंट</label>
-            <div class="flex gap-2">
-              <input type="text" id="newCategoryInput" placeholder="नवीन कॅटेगरी नाव" class="flex-1 px-3 py-1.5 border rounded-lg">
-              <button onclick="addNewCategory()" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg shadow-sm">+ जोडा</button>
+      <!-- Lock Screen -->
+      <div id="adminLockScreen" class="p-6 py-10 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto border border-red-100">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h4 class="text-base font-bold text-slate-900 m-0">अ‍ॅडमिन लॉगिन</h4>
+          <p class="text-xs text-slate-500 mt-1">पॅनल उघडण्यासाठी तुमचा अ‍ॅडमिन पिन टाका (डिफॉल्ट: 7171)</p>
+        </div>
+        <form id="adminPinForm" class="max-w-xs mx-auto space-y-3">
+          <input type="password" id="adminPinInput" placeholder="••••" maxlength="8" inputmode="numeric" class="w-full px-4 py-2.5 border-2 border-slate-300 rounded-xl text-center text-xl font-bold tracking-widest outline-none focus:border-red-600">
+          <p id="adminPinError" class="hidden text-xs font-bold text-red-600 m-0">चुकीचा पिन! कृपया पुन्हा प्रयत्न करा.</p>
+          <button type="submit" class="w-full py-2.5 bg-red-700 hover:bg-red-800 text-white rounded-xl font-bold text-sm transition shadow-md border-0">लॉगिन करा</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Advanced Admin Area -->
+      <div id="adminUnlockedArea" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Admin Tabs Bar -->
+        <div class="flex items-center gap-1 px-3 py-2 bg-slate-100 border-b border-slate-200 overflow-x-auto scrollbar-none shrink-0" id="adminTabsBar">
+          <button type="button" data-admin-tab="dashboard" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-red-700 text-white">डॅशबोर्ड</button>
+          <button type="button" data-admin-tab="samples" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-white text-slate-700">सॅम्पल्स</button>
+          <button type="button" data-admin-tab="categories" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-white text-slate-700">कॅटेगरी</button>
+          <button type="button" data-admin-tab="offer" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-white text-slate-700">ऑफर व स्टुडिओ</button>
+          <button type="button" data-admin-tab="socials" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-white text-slate-700">सोशल लिंक्स</button>
+          <button type="button" data-admin-tab="publish" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-emerald-50 text-emerald-800">पब्लिश / बॅकअप</button>
+        </div>
+
+        <!-- Admin Tab Panels -->
+        <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+
+          <!-- TAB 1: DASHBOARD -->
+          <div id="adminTab-dashboard" class="admin-panel space-y-4">
+            <div id="unsavedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-amber-900">
+                <p class="font-bold m-0">तुमचे नवीन बदल ब्राउझरमध्ये सेव्ह आहेत!</p>
+                <p class="text-[11px] text-amber-800 m-0">सर्वांना (मोबाईल व पीसीवर) दिसण्यासाठी 'index.html डाउनलोड करा' आणि Vercel वर अपलोड करा.</p>
+              </div>
+              <button type="button" id="dashDownloadHtmlBtn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shrink-0 border-0">index.html डाउनलोड</button>
             </div>
-            <div id="adminCategoryList" class="space-y-1 max-h-48 overflow-y-auto pr-1"></div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p class="text-[11px] text-slate-500 font-semibold m-0">एकूण सॅम्पल्स</p>
+                <p id="statTotalSamples" class="text-2xl font-black text-slate-900 mt-1 m-0">0</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p class="text-[11px] text-slate-500 font-semibold m-0">कॅटेगरी</p>
+                <p id="statTotalCategories" class="text-2xl font-black text-red-600 mt-1 m-0">0</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p class="text-[11px] text-slate-500 font-semibold m-0">एकूण व्ह्यूज</p>
+                <p id="statTotalViews" class="text-2xl font-black text-indigo-700 mt-1 m-0">0</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <p class="text-[11px] text-slate-500 font-semibold m-0">एकूण लाईक्स</p>
+                <p id="statTotalLikes" class="text-2xl font-black text-rose-600 mt-1 m-0">0</p>
+              </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2">
+              <h4 class="font-bold text-emerald-900 text-sm m-0">विदाऊट डेटाबेस काम कसे चालते? (3 सोप्या पायऱ्या)</h4>
+              <ol class="list-decimal pl-4 space-y-1 text-emerald-900 m-0">
+                <li><strong>सॅम्पल्स</strong> टॅबमध्ये जाऊन नवीन YouTube, Image किंवा MP3 लिंक जोडा किंवा जुने एडिट करा.</li>
+                <li>बदल झाल्यावर <strong>पब्लिश / बॅकअप</strong> टॅबमधील <strong>"अपडेटेड index.html डाउनलोड करा"</strong> बटणावर क्लिक करा.</li>
+                <li>ती नवीन <code>index.html</code> फाईल तुमच्या GitHub / Vercel फोल्डरमध्ये रिप्लेस करा — 30 सेकंदांत सर्वांना नवीन लिंक दिसेल!</li>
+              </ol>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-jump-tab="samples" class="jump-tab-btn py-2.5 px-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl border-0">+ नवीन लिंक / सॅम्पल जोडा</button>
+              <button type="button" data-jump-tab="offer" class="jump-tab-btn py-2.5 px-3 bg-purple-700 hover:bg-purple-800 text-white font-bold rounded-xl border-0">फेस्टिव्हल ऑफर बदला</button>
+              <button type="button" data-jump-tab="publish" class="jump-tab-btn py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl border-0">Vercel साठी पब्लिश करा</button>
+            </div>
           </div>
 
-          <div class="bg-purple-50/70 p-3.5 rounded-xl border border-purple-200 space-y-2">
-            <label class="font-bold text-purple-950 uppercase block">फेस्टिव्हल ऑफर बॅनर</label>
-            <input type="text" id="offerBannerTitle" placeholder="ऑफर शीर्षक" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="text" id="offerBannerSub" placeholder="ऑफर तपशील" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="text" id="offerBannerImgUrl" placeholder="बॅनर इमेज डायरेक्ट लिंक (PostImages)" class="w-full px-3 py-1.5 border rounded-lg">
-            <button onclick="saveOfferSettings()" class="w-full py-2 bg-purple-800 hover:bg-purple-900 text-white font-bold rounded-lg">ऑफर सेव्ह करा</button>
+          <!-- TAB 2: SAMPLES MANAGER (Add, Edit, Delete, Reorder, Search) -->
+          <div id="adminTab-samples" class="admin-panel hidden space-y-4">
+            <form id="sampleForm" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 id="sampleFormHeading" class="font-bold text-slate-900 text-sm m-0">+ नवीन सॅम्पल जोडा</h4>
+                <button type="button" id="cancelSampleEditBtn" class="hidden text-xs font-bold text-slate-500 hover:text-red-600 bg-transparent border-0">एडिट रद्द करा</button>
+              </div>
+              <input type="hidden" id="editSampleId" value="">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">सॅम्पलचे शीर्षक (Title) *</label>
+                  <input type="text" id="sampleTitle" required placeholder="उदा. गणेश ज्वेलर्स दिवाळी जाहिरात | Ktimes Media" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">कॅटेगरी *</label>
+                  <select id="sampleCategory" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">टॅग / बॅज (Tag)</label>
+                  <input type="text" id="sampleTag" placeholder="उदा. AI Video Ad, FM Jingle, 3D Logo" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600">
+                </div>
+                <div class="sm:col-span-2">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[11px] font-bold text-slate-600">लिंक (YouTube, Shorts, Image, MP3 Audio किंवा Web Link) *</label>
+                    <span id="urlTypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">लिंक टाका</span>
+                  </div>
+                  <input type="url" id="sampleUrl" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">व्ह्यूज (Views)</label>
+                  <input type="number" id="sampleViews" value="1200" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">लाईक्स (Likes)</label>
+                  <input type="number" id="sampleLikes" value="45" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white outline-none focus:border-red-600">
+                </div>
+              </div>
+
+              <button type="submit" id="sampleSubmitBtn" class="w-full py-2.5 bg-red-700 hover:bg-red-800 text-white rounded-xl font-bold shadow border-0">+ सॅम्पल पब्लिश करा</button>
+            </form>
+
+            <!-- Existing Samples List -->
+            <div class="space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-800 text-sm m-0">सध्याचे सॅम्पल्स (<span id="adminSampleCount">0</span>)</h4>
+                <input type="text" id="adminSampleSearch" placeholder="सॅम्पल शोधा..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs outline-none focus:border-red-600 w-full sm:w-56">
+              </div>
+              <div id="adminSampleList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+            </div>
           </div>
 
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-            <label class="font-bold text-slate-800 uppercase block">सोशल मीडिया लिंक्स</label>
-            <input type="url" id="link_wa_comm" placeholder="WhatsApp कम्युनिटी लिंक" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="url" id="link_wa_chan" placeholder="WhatsApp चॅट लिंक" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="url" id="link_yt" placeholder="YouTube लिंक" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="url" id="link_insta" placeholder="Instagram लिंक" class="w-full px-3 py-1.5 border rounded-lg">
-            <input type="url" id="link_fb" placeholder="Facebook लिंक" class="w-full px-3 py-1.5 border rounded-lg">
-            <button onclick="saveSocialLinks()" class="w-full py-1.5 bg-slate-800 hover:bg-black text-white font-bold rounded-lg">सर्व लिंक्स सेव्ह करा</button>
+          <!-- TAB 3: CATEGORIES MANAGER -->
+          <div id="adminTab-categories" class="admin-panel hidden space-y-4">
+            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-3">
+              <h4 class="font-bold text-amber-950 text-sm m-0">नवीन कॅटेगरी जोडा</h4>
+              <div class="flex gap-2">
+                <input type="text" id="newCategoryInput" placeholder="उदा. लग्न निमंत्रण व्हिडिओ" class="flex-1 px-3 py-2 border border-amber-300 rounded-lg bg-white outline-none focus:border-amber-600">
+                <button type="button" id="addCategoryBtn" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg shadow-sm border-0">+ जोडा</button>
+              </div>
+            </div>
+            <div id="adminCategoryList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
           </div>
 
-          <form onsubmit="handleSaveSample(event)" class="space-y-3 pt-1 border-t">
-            <label class="font-bold text-slate-800 uppercase block">नवीन सॅम्पल जोडा</label>
-            <input type="text" id="sampleTitle" required placeholder="सॅम्पल नाव" class="w-full px-3 py-2 border rounded-lg outline-none focus:border-red-600">
-            <select id="sampleCategory" class="w-full px-3 py-2 border rounded-lg outline-none focus:border-red-600"></select>
-            <input type="text" id="sampleUrl" placeholder="YouTube, Instagram किंवा Audio लिंक" class="w-full px-3 py-2 border rounded-lg">
-            <button type="submit" class="w-full py-2.5 bg-red-700 hover:bg-red-800 text-white rounded-xl font-bold shadow transition">+ पब्लिश करा</button>
-          </form>
+          <!-- TAB 4: OFFER BANNER, STUDIO INFO & TESTIMONIALS -->
+          <div id="adminTab-offer" class="admin-panel hidden space-y-4">
+            <!-- Offer Settings -->
+            <div class="bg-purple-50/70 p-4 rounded-xl border border-purple-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-purple-950 text-sm m-0">फेस्टिव्हल ऑफर बॅनर</h4>
+                <label class="flex items-center gap-1.5 font-bold text-purple-900 cursor-pointer">
+                  <input type="checkbox" id="offerEnabledToggle" checked class="w-4 h-4 accent-purple-700">
+                  <span>बॅनर दाखवा</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="offerBannerTitle" placeholder="ऑफर शीर्षक" class="w-full px-3 py-2 border border-purple-200 rounded-lg bg-white">
+                <input type="number" id="offerBannerViews" placeholder="व्हिजिटर्स संख्या" class="w-full px-3 py-2 border border-purple-200 rounded-lg bg-white">
+                <input type="text" id="offerBannerSub" placeholder="ऑफर तपशील" class="sm:col-span-2 w-full px-3 py-2 border border-purple-200 rounded-lg bg-white">
+                <input type="url" id="offerBannerImgUrl" placeholder="बॅनर इमेज डायरेक्ट लिंक (PostImages)" class="sm:col-span-2 w-full px-3 py-2 border border-purple-200 rounded-lg bg-white">
+              </div>
+              <button type="button" id="saveOfferBtn" class="w-full py-2 bg-purple-800 hover:bg-purple-900 text-white font-bold rounded-lg border-0">ऑफर सेव्ह करा</button>
+            </div>
+
+            <!-- Studio Details -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+              <h4 class="font-bold text-slate-900 text-sm m-0">स्टुडिओ व संपर्क माहिती</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="studioLocationInput" placeholder="पत्ता (उदा. साखरवाडी (फलटण))" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <input type="text" id="studioPhoneInput" placeholder="फोन नंबर (10 अंकी)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <input type="text" id="studioTaglineInput" placeholder="टॅगलाईन" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <input type="url" id="studioAppUrlInput" placeholder="App URL (https://ktimes-media-app.vercel.app/)" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <button type="button" id="saveStudioBtn" class="w-full py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-lg border-0">स्टुडिओ माहिती सेव्ह करा</button>
+            </div>
+
+            <!-- Testimonials Manager -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+              <h4 class="font-bold text-slate-900 text-sm m-0">ग्राहक अनुभव (Testimonials)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input type="text" id="newReviewAuthor" placeholder="ग्राहकाचे नाव व गाव" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <input type="text" id="newReviewQuote" placeholder="ग्राहकाचा अभिप्राय..." class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <button type="button" id="addReviewBtn" class="px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg border-0">+ अभिप्राय जोडा</button>
+              <div id="adminTestimonialList" class="space-y-2 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- TAB 5: SOCIAL LINKS -->
+          <div id="adminTab-socials" class="admin-panel hidden space-y-3">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+              <h4 class="font-bold text-slate-900 text-sm m-0">सोशल मीडिया लिंक्स</h4>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">WhatsApp कम्युनिटी / चॅनेल लिंक</label>
+                <input type="url" id="link_wa_comm" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">WhatsApp चॅट लिंक</label>
+                <input type="url" id="link_wa_chan" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">YouTube चॅनेल लिंक</label>
+                <input type="url" id="link_yt" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">Instagram लिंक</label>
+                <input type="url" id="link_insta" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">Facebook लिंक</label>
+                <input type="url" id="link_fb" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+              </div>
+              <button type="button" id="saveSocialsBtn" class="w-full py-2.5 bg-slate-900 hover:bg-black text-white font-bold rounded-xl border-0">सर्व सोशल लिंक्स सेव्ह करा</button>
+            </div>
+          </div>
+
+          <!-- TAB 6: PUBLISH TO VERCEL & BACKUP (ZERO DATABASE!) -->
+          <div id="adminTab-publish" class="admin-panel hidden space-y-4">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-3">
+              <div class="flex items-start gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="rocket" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-emerald-950 text-sm m-0">1-क्लिक Vercel पब्लिश (विदाऊट डेटाबेस)</h4>
+                  <p class="text-[11px] text-emerald-900 mt-0.5 m-0">तुम्ही जोडलेले सर्व नवीन लिंक्स, कॅटेगरी, ऑफर आणि सेटिंग्ज या एकाच <code>index.html</code> फाईलमध्ये तयार होतील. ही फाईल GitHub/Vercel वर अपलोड केली की लगेच सर्वांना नवीन अपडेट दिसेल.</p>
+                </div>
+              </div>
+              <button type="button" id="downloadUpdatedHtmlBtn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md text-sm flex items-center justify-center gap-2 border-0">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>अपडेटेड index.html डाउनलोड करा</span>
+              </button>
+            </div>
+
+            <!-- JSON Backup & Restore -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+              <h4 class="font-bold text-slate-900 text-sm m-0">डेटा बॅकअप व रिस्टोअर (JSON)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" id="exportJsonBtn" class="py-2 px-3 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-lg border border-slate-300 flex items-center justify-center gap-1.5">
+                  <i data-lucide="file-down" class="w-4 h-4 text-indigo-600"></i>
+                  <span>JSON बॅकअप डाउनलोड करा</span>
+                </button>
+                <label class="py-2 px-3 bg-white hover:bg-slate-100 text-slate-800 font-bold rounded-lg border border-slate-300 flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="file-up" class="w-4 h-4 text-emerald-600"></i>
+                  <span>JSON बॅकअप इम्पोर्ट करा</span>
+                  <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                </label>
+              </div>
+            </div>
+
+            <!-- Change PIN & Reset -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                <h4 class="font-bold text-slate-900 text-xs m-0">अ‍ॅडमिन PIN बदला</h4>
+                <div class="flex gap-2">
+                  <input type="password" id="newPinInput" placeholder="नवीन 4-8 अंकी PIN" maxlength="8" inputmode="numeric" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+                  <button type="button" id="saveNewPinBtn" class="px-3 py-1.5 bg-slate-800 text-white font-bold rounded-lg border-0">बदला</button>
+                </div>
+              </div>
+              <div class="bg-red-50 border border-red-200 rounded-xl p-4 space-y-2">
+                <h4 class="font-bold text-red-900 text-xs m-0">लोकल बदल रिसेट करा</h4>
+                <button type="button" id="resetDefaultDataBtn" class="w-full py-1.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg border-0">डिफॉल्ट डेटा परत आणा</button>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
   </div>
+
+  <!-- IN-PAGE CONFIRMATION MODAL (No browser confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 space-y-4 text-center">
+      <p id="confirmModalMessage" class="text-sm font-bold text-slate-800 m-0"></p>
+      <div class="flex items-center justify-center gap-2">
+        <button type="button" id="confirmCancelBtn" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs border-0">रद्द करा</button>
+        <button type="button" id="confirmOkBtn" class="flex-1 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs border-0">हो, नक्की</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-[90%] max-w-sm"></div>
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
-    const MASTER_SOCIALS = {
-      wa_comm: "https://whatsapp.com/channel/0029VbBHwQeJUM2bMZhppY1D",
-      wa_chan: "https://wa.me/919422337471",
-      yt: "https://youtube.com/@ktimesofficial4262?si=CpTXJhcvtCxn23uI",
-      insta: "https://www.instagram.com/ktimes_media_?igsi=dzdhcnB3bm5mZzE3",
-      fb: "https://www.facebook.com/share/19f2cEgqQU/",
-      linkedin: "https://www.linkedin.com/in/sudhirnemane-ktimesmedia",
-      x: "https://x.com/NemaneKtimes"
-    };
+    /* === KTIMES_DATA_START === */
+    const INITIAL_APP_DATA = {
+  "pin": "7171",
+  "studio": {
+    "nameRed": "Ktimes",
+    "nameDark": "Media",
+    "tagline": "Audio & Video Production Studio",
+    "marathiName": "के टाईम्स मिडिया",
+    "slogan": "हमेशा समय के साथ..!",
+    "location": "साखरवाडी (फलटण)",
+    "phone": "9422337471",
+    "whatsapp": "919422337471",
+    "appUrl": "https://ktimes-media-app.vercel.app/"
+  },
+  "socials": {
+    "wa_comm": "https://whatsapp.com/channel/0029VbBHwQeJUM2bMZhppY1D",
+    "wa_chan": "https://wa.me/919422337471",
+    "yt": "https://youtube.com/@ktimesofficial4262?si=CpTXJhcvtCxn23uI",
+    "insta": "https://www.instagram.com/ktimes_media_?igsi=dzdhcnB3bm5mZzE3",
+    "fb": "https://www.facebook.com/share/19f2cEgqQU/",
+    "linkedin": "https://www.linkedin.com/in/sudhirnemane-ktimesmedia",
+    "x": "https://x.com/NemaneKtimes"
+  },
+  "offer": {
+    "title": "फेस्टिव्हल ऑफर - ३०% सूट!",
+    "sub": "आमच्या सर्व ऑडिओ, 4K व्हिडिओ जाहिराती आणि जिंगल्सवर खास सवलत.",
+    "dateText": "१५ ऑगस्ट ते ३१ ऑगस्ट २०२६",
+    "bgColor": "#581c87",
+    "views": 3480,
+    "bannerImg": "https://i.postimg.cc/1RvXL4Wc/pha-sa-ta-va-hala-ophara-30-da-sa-ka-u-ta-(1).png",
+    "enabled": true
+  },
+  "categories": [
+    "All",
+    "Ai व्हिडिओ Ad",
+    "जिंगल्स (Jingles)",
+    "व्हिडिओ जाहिराती (Video Ads)",
+    "ऑडिओ / व्हॉईस ओव्हर (Voice Over)",
+    "Reels / Shorts",
+    "Anchoring निवेदन & Events",
+    "इलेक्शन प्रचार आणि गाणी",
+    "फेस्टिवल व्हिडिओ",
+    "वाढदिवस गाणी",
+    "मिक्स गाणी (Song Mixing)",
+    "लोगो डिझाईन (Logo Design)",
+    "डॉक्युमेंट्री (Documentary)"
+  ],
+  "samples": [
+    {
+      "id": "ai_main_top",
+      "title": "Ktimes Media Video | Sudhir Nemane | Advertising | Recording | Digital",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "Official Video",
+      "url": "https://www.youtube.com/shorts/gnfGpl_8P_Q",
+      "views": 3850,
+      "likes": 450,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "ai_1",
+      "title": "Mahi Fashion Chatrpati Sambhajinagar | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "AI Video Ad",
+      "url": "https://www.youtube.com/watch?v=fWZ-zcp9DuQ",
+      "views": 1450,
+      "likes": 120,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "ai_3",
+      "title": "Mandira Mansoon Sale ad | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "AI Video Ad",
+      "url": "https://www.youtube.com/watch?v=c4-EaJo8aYs",
+      "views": 1180,
+      "likes": 85,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "ai_4",
+      "title": "Ivizyme Drip Product Ai Video | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "AI Video Ad",
+      "url": "https://www.youtube.com/watch?v=vRGYy3XwxyM",
+      "views": 1540,
+      "likes": 142,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "ai_5",
+      "title": "Deepak Saadi, Panvel | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "AI Video Ad",
+      "url": "https://www.youtube.com/watch?v=4ANvEIcHzcU",
+      "views": 1680,
+      "likes": 156,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "ai_6",
+      "title": "Abhijeet Collection. Akol Nipani | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Ai व्हिडिओ Ad",
+      "tag": "AI Video Ad",
+      "url": "https://www.youtube.com/watch?v=4wd25PTrSs0",
+      "views": 1290,
+      "likes": 110,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "jin_1",
+      "title": "Ktimes Media | FM Radio Style Ad | Special TVC | Marathi AI Video Advertisement",
+      "category": "जिंगल्स (Jingles)",
+      "tag": "FM Jingle",
+      "url": "https://www.youtube.com/watch?v=d5BQiFBFBbI",
+      "views": 2150,
+      "likes": 240,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "jin_2",
+      "title": "गाडी घ्यायची? 🚗 आधी ही Jingle ऐका! | Borawke Hero Automobiles | FM Radio Style Jingle",
+      "category": "जिंगल्स (Jingles)",
+      "tag": "Radio Jingle",
+      "url": "https://www.youtube.com/watch?v=Tgxhyt53Zys",
+      "views": 1980,
+      "likes": 210,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "jin_3",
+      "title": "Disha Computers ची दमदार Jingle! 💻🔥 | Computer Course Advertisement | KTimes Media",
+      "category": "जिंगल्स (Jingles)",
+      "tag": "Studio Jingle",
+      "url": "https://www.youtube.com/watch?v=8nnaz-fZ0kY",
+      "views": 1650,
+      "likes": 175,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "jin_4",
+      "title": "तुमच्या शेती औषधांच्या Brand साठी अशी Jingle बनवा! 🔥 | Marathi Agri Advertisement | KTimes Media",
+      "category": "जिंगल्स (Jingles)",
+      "tag": "Agri Jingle",
+      "url": "https://www.youtube.com/watch?v=VutNpZIBHgc",
+      "views": 1420,
+      "likes": 130,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "jin_5",
+      "title": "कपड्यांच्या दुकानासाठी Jingle अशी हवी 🔥 | Factory Outlet Saswad | Male + Female Voice | KTimes Media",
+      "category": "जिंगल्स (Jingles)",
+      "tag": "Dual Voice",
+      "url": "https://www.youtube.com/watch?v=sbKkREOfmS8",
+      "views": 1890,
+      "likes": 195,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_1",
+      "title": "Shivtej Ganesh Mandal Sakharwadi, Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "3D Logo",
+      "url": "https://www.youtube.com/watch?v=IfTa_GSqRbs",
+      "views": 1250,
+      "likes": 115,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_2",
+      "title": "Vim Bar Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Cinematic 3D",
+      "url": "https://www.youtube.com/watch?v=Eg8NW-3EMEQ",
+      "views": 1100,
+      "likes": 90,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_3",
+      "title": "jai Hanuman Tarun Mandal 02 Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Mandal Logo",
+      "url": "https://www.youtube.com/watch?v=CCdplv6JpkY",
+      "views": 980,
+      "likes": 85,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_4",
+      "title": "Shreyash Jewellers,Pandharpur Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Jewellers Logo",
+      "url": "https://www.youtube.com/watch?v=UkWrx0zvVrc",
+      "views": 1450,
+      "likes": 135,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_5",
+      "title": "स्वर्णमयी Paithani & Jewellers,Kalyan | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Gold Logo",
+      "url": "https://www.youtube.com/watch?v=sxB-v5vB6MQ",
+      "views": 1380,
+      "likes": 125,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_6",
+      "title": "Create Cinematic Intro Of This | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Logo Intro",
+      "url": "https://www.youtube.com/watch?v=4b9rGdmKTrE",
+      "views": 1050,
+      "likes": 92,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_7",
+      "title": "KTimes Media broadcast Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Broadcast 3D",
+      "url": "https://www.youtube.com/watch?v=ik8cAjSSY04",
+      "views": 2200,
+      "likes": 260,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_img_1",
+      "title": "Ktimes Studio Creative Branding Showcase 01",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "HD Graphic",
+      "url": "https://i.postimg.cc/kMKsMvmr/IMG-20220218-WA0146.jpg",
+      "views": 870,
+      "likes": 74,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_img_2",
+      "title": "AI Concept Logo Creation & Vector Art 02",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "AI Concept",
+      "url": "https://i.postimg.cc/VN2dqrJY/Chat-GPT-Image-Aug-26-2026-09-19-59-AM.png",
+      "views": 920,
+      "likes": 80,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_img_3",
+      "title": "Premium Corporate Identity & Typography 03",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Vector Logo",
+      "url": "https://i.postimg.cc/Wp8D7dmV/Untitled-3.png",
+      "views": 810,
+      "likes": 68,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "logo_img_4",
+      "title": "Commercial Business Logo Design Portfolio 04",
+      "category": "लोगो डिझाईन (Logo Design)",
+      "tag": "Identity Pack",
+      "url": "https://i.postimg.cc/d3Y3fbmP/02-54-20-PM.jpg",
+      "views": 890,
+      "likes": 78,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "v_ad_1",
+      "title": "New Aryan Mobile | Deccan Chauk Phaltan | Vivo X 70 Series 5G Booking start now | Ktimes Media",
+      "category": "व्हिडिओ जाहिराती (Video Ads)",
+      "tag": "TV Commercial",
+      "url": "https://www.youtube.com/watch?v=loR-ygqALnY",
+      "views": 2400,
+      "likes": 210,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "v_ad_2",
+      "title": "Hotel Krushnai | Someshwarnagar | Solaskar Sir | Ktimes Media |Sudhir Nemane |Yogesh Yadav",
+      "category": "व्हिडिओ जाहिराती (Video Ads)",
+      "tag": "HD Promo",
+      "url": "https://www.youtube.com/watch?v=Jm2BT-F4izk",
+      "views": 1950,
+      "likes": 180,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "vo_1",
+      "title": "Ktimes Jingles,Maharashtra | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "ऑडिओ / व्हॉईस ओव्हर (Voice Over)",
+      "tag": "Voice Over",
+      "url": "https://www.youtube.com/watch?v=saXEnGBKg6w",
+      "views": 1720,
+      "likes": 165,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "sh_1",
+      "title": "Sanvi Vadapav Miniature Ad | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Reels / Shorts",
+      "tag": "Miniature Ad",
+      "url": "https://www.youtube.com/watch?v=E8QblWt3dl8",
+      "views": 3100,
+      "likes": 380,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "sh_2",
+      "title": "Aarambh Gold Finance,Phaltan | Special TVC | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Reels / Shorts",
+      "tag": "Gold Ad",
+      "url": "https://www.youtube.com/watch?v=6xfMdS4Vozk",
+      "views": 2850,
+      "likes": 310,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "sh_3",
+      "title": "Aarambh Gold Finance,Phaltan| Motu Patlu Video | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Reels / Shorts",
+      "tag": "Animation 3D",
+      "url": "https://www.youtube.com/watch?v=1V-uKV4zhN8",
+      "views": 3400,
+      "likes": 420,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "sh_4",
+      "title": "Ktimes Energy Drink 3D ad | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Reels / Shorts",
+      "tag": "3D Promo",
+      "url": "https://www.youtube.com/watch?v=dU0V7csxGRo",
+      "views": 2200,
+      "likes": 245,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "sh_5",
+      "title": "Ktimes Energy Drink 3D ad 02 | Marathi AI Video Advertisement | KTimes Media",
+      "category": "Reels / Shorts",
+      "tag": "3D VFX",
+      "url": "https://www.youtube.com/watch?v=utrMgSFmofQ",
+      "views": 2050,
+      "likes": 215,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "fest_1",
+      "title": "Swarnmayi Paithani,Panvel | Marathi Rakshabandhan Festival AI Video Advertisement | KTimes Media",
+      "category": "फेस्टिवल व्हिडिओ",
+      "tag": "Rakhi Special",
+      "url": "https://www.youtube.com/watch?v=bERsNsoJMjQ",
+      "views": 2600,
+      "likes": 290,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "fest_2",
+      "title": "Shreyash Jewellers,Pandharpur| Marathi Shivjayanti Festival AI Video Advertisement | KTimes Media",
+      "category": "फेस्टिवल व्हिडिओ",
+      "tag": "Shivjayanti",
+      "url": "https://www.youtube.com/watch?v=_zKcZJtv6R0",
+      "views": 3100,
+      "likes": 360,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "fest_3",
+      "title": "Shivshakti Jewelers,Atpadi,Sangali | Marathi Navratri Festival AI Video Advertisement | KTimes Media",
+      "category": "फेस्टिवल व्हिडिओ",
+      "tag": "Navratri Ad",
+      "url": "https://www.youtube.com/watch?v=ilPFtUv5zLQ",
+      "views": 2450,
+      "likes": 275,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "fest_4",
+      "title": "Mahalaxmi Jewllers,Kalyan West | Marathi Festival AI Video Advertisement | KTimes Media",
+      "category": "फेस्टिवल व्हिडिओ",
+      "tag": "Festival TVC",
+      "url": "https://www.youtube.com/watch?v=TauLIqsuExY",
+      "views": 2100,
+      "likes": 230,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "fest_5",
+      "title": "PM Jewellers,Atpadi | Marathi Rakshabandhan Festival AI Video Advertisement | KTimes Media",
+      "category": "फेस्टिवल व्हिडिओ",
+      "tag": "Festival Promo",
+      "url": "https://www.youtube.com/watch?v=iRCziZJZpV4",
+      "views": 2350,
+      "likes": 260,
+      "date": "2026-08-26"
+    },
+    {
+      "id": "bday_1",
+      "title": "Ktimes Birthday Special Song | Special Wishes | Ktimes Media",
+      "category": "वाढदिवस गाणी",
+      "tag": "Birthday Special",
+      "url": "https://www.youtube.com/shorts/h6zFCqx_9rE",
+      "views": 2780,
+      "likes": 310,
+      "date": "2026-08-26"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "t_1",
+      "stars": 5,
+      "quote": "के टाईम्स मिडियाने आमच्या ज्वेलरी शॉपसाठी केलेली फेस्टिव्हल टीव्ही जाहिरात खूपच भारी झाली.",
+      "author": "गणेश ज्वेलर्स, फलटण"
+    },
+    {
+      "id": "t_2",
+      "stars": 5,
+      "quote": "रेडिओ स्टाईल जिंगल आणि व्हॉईस ओव्हरचा दर्जा एकदम प्रोफेशनल आहे. सुधीरजींचे काम अप्रतिम!",
+      "author": "रोहन शेळके, ऑटोमोबाईल डिस्ट्रीब्यूटर"
+    },
+    {
+      "id": "t_3",
+      "stars": 5,
+      "quote": "सिनेमॅटिक 3D लोगो आणि AI व्हिडिओ जाहिरातींमुळे आमच्या ब्रँडची बाजारपेठेत वेगळी ओळख निर्माण झाली.",
+      "author": "स्वराज पैठणी, सातारा"
+    }
+  ]
+};
+    /* === KTIMES_DATA_END === */
 
-    const MASTER_OFFER = {
-      title: "फेस्टिव्हल ऑफर - ३०% सूट!",
-      sub: "आमच्या सर्व ऑडिओ, 4K व्हिडिओ जाहिराती आणि जिंगल्सवर खास सवलत.",
-      dateText: "१५ ऑगस्ट ते ३१ ऑगस्ट २०२६",
-      bgColor: "#581c87",
-      views: 3480,
-      bannerImg: "https://i.postimg.cc/1RvXL4Wc/pha-sa-ta-va-hala-ophara-30-da-sa-ka-u-ta-(1).png"
-    };
+    const STORAGE_KEY = 'ktimes_media_app_state_v4';
+    const LIKES_KEY = 'ktimes_user_likes_v4';
 
-    const DEFAULT_CATEGORIES = [
-      "All",
-      "Ai व्हिडिओ Ad",
-      "जिंगल्स (Jingles)",
-      "व्हिडिओ जाहिराती (Video Ads)",
-      "ऑडिओ / व्हॉईस ओव्हर (Voice Over)",
-      "Reels / Shorts",
-      "Anchoring निवेदन & Events",
-      "इलेक्शन प्रचार आणि गाणी",
-      "फेस्टिवल व्हिडिओ",
-      "वाढदिवस गाणी",
-      "मिक्स गाणी (Song Mixing)",
-      "लोगो डिझाईन (Logo Design)",
-      "डॉक्युमेंट्री (Documentary)"
-    ];
-
-    const MASTER_SAMPLES = [
-      {
-        id: 'ai_main_top',
-        title: 'Ktimes Media Video | Sudhir Nemane | Advertising | Recording | Digital',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'Official Video',
-        url: 'https://www.youtube.com/shorts/gnfGpl_8P_Q',
-        views: 3850,
-        likes: 450,
-        date: '2026-08-26'
-      },
-      {
-        id: 'ai_1',
-        title: 'Mahi Fashion Chatrpati Sambhajinagar | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'AI Video Ad',
-        url: 'https://www.youtube.com/watch?v=fWZ-zcp9DuQ',
-        views: 1450,
-        likes: 120,
-        date: '2026-08-26'
-      },
-      {
-        id: 'ai_3',
-        title: 'Mandira Mansoon Sale ad | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'AI Video Ad',
-        url: 'https://www.youtube.com/watch?v=c4-EaJo8aYs',
-        views: 1180,
-        likes: 85,
-        date: '2026-08-26'
-      },
-      {
-        id: 'ai_4',
-        title: 'Ivizyme Drip Product Ai Video | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'AI Video Ad',
-        url: 'https://www.youtube.com/watch?v=vRGYy3XwxyM',
-        views: 1540,
-        likes: 142,
-        date: '2026-08-26'
-      },
-      {
-        id: 'ai_5',
-        title: 'Deepak Saadi, Panvel | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'AI Video Ad',
-        url: 'https://www.youtube.com/watch?v=4ANvEIcHzcU',
-        views: 1680,
-        likes: 156,
-        date: '2026-08-26'
-      },
-      {
-        id: 'ai_6',
-        title: 'Abhijeet Collection. Akol Nipani | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Ai व्हिडिओ Ad',
-        tag: 'AI Video Ad',
-        url: 'https://www.youtube.com/watch?v=4wd25PTrSs0',
-        views: 1290,
-        likes: 110,
-        date: '2026-08-26'
-      },
-      {
-        id: 'jin_1',
-        title: 'Ktimes Media | FM Radio Style Ad | Special TVC | Marathi AI Video Advertisement',
-        category: 'जिंगल्स (Jingles)',
-        tag: 'FM Jingle',
-        url: 'https://www.youtube.com/watch?v=d5BQiFBFBbI',
-        views: 2150,
-        likes: 240,
-        date: '2026-08-26'
-      },
-      {
-        id: 'jin_2',
-        title: 'गाडी घ्यायची? 🚗 आधी ही Jingle ऐका! | Borawke Hero Automobiles | FM Radio Style Jingle',
-        category: 'जिंगल्स (Jingles)',
-        tag: 'Radio Jingle',
-        url: 'https://www.youtube.com/watch?v=Tgxhyt53Zys',
-        views: 1980,
-        likes: 210,
-        date: '2026-08-26'
-      },
-      {
-        id: 'jin_3',
-        title: 'Disha Computers ची दमदार Jingle! 💻🔥 | Computer Course Advertisement | KTimes Media',
-        category: 'जिंगल्स (Jingles)',
-        tag: 'Studio Jingle',
-        url: 'https://www.youtube.com/watch?v=8nnaz-fZ0kY',
-        views: 1650,
-        likes: 175,
-        date: '2026-08-26'
-      },
-      {
-        id: 'jin_4',
-        title: 'तुमच्या शेती औषधांच्या Brand साठी अशी Jingle बनवा! 🔥 | Marathi Agri Advertisement | KTimes Media',
-        category: 'जिंगल्स (Jingles)',
-        tag: 'Agri Jingle',
-        url: 'https://www.youtube.com/watch?v=VutNpZIBHgc',
-        views: 1420,
-        likes: 130,
-        date: '2026-08-26'
-      },
-      {
-        id: 'jin_5',
-        title: 'कपड्यांच्या दुकानासाठी Jingle अशी हवी 🔥 | Factory Outlet Saswad | Male + Female Voice | KTimes Media',
-        category: 'जिंगल्स (Jingles)',
-        tag: 'Dual Voice',
-        url: 'https://www.youtube.com/watch?v=sbKkREOfmS8',
-        views: 1890,
-        likes: 195,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_1',
-        title: 'Shivtej Ganesh Mandal Sakharwadi, Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: '3D Logo',
-        url: 'https://www.youtube.com/watch?v=IfTa_GSqRbs',
-        views: 1250,
-        likes: 115,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_2',
-        title: 'Vim Bar Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Cinematic 3D',
-        url: 'https://www.youtube.com/watch?v=Eg8NW-3EMEQ',
-        views: 1100,
-        likes: 90,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_3',
-        title: 'jai Hanuman Tarun Mandal 02 Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Mandal Logo',
-        url: 'https://www.youtube.com/watch?v=CCdplv6JpkY',
-        views: 980,
-        likes: 85,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_4',
-        title: 'Shreyash Jewellers,Pandharpur Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Jewellers Logo',
-        url: 'https://www.youtube.com/watch?v=UkWrx0zvVrc',
-        views: 1450,
-        likes: 135,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_5',
-        title: 'स्वर्णमयी Paithani & Jewellers,Kalyan | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Gold Logo',
-        url: 'https://www.youtube.com/watch?v=sxB-v5vB6MQ',
-        views: 1380,
-        likes: 125,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_6',
-        title: 'Create Cinematic Intro Of This | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Logo Intro',
-        url: 'https://www.youtube.com/watch?v=4b9rGdmKTrE',
-        views: 1050,
-        likes: 92,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_7',
-        title: 'KTimes Media broadcast Logo | Ktimes Cinematic 3D logo | Ai Video | Ktimes Media',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Broadcast 3D',
-        url: 'https://www.youtube.com/watch?v=ik8cAjSSY04',
-        views: 2200,
-        likes: 260,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_img_1',
-        title: 'Ktimes Studio Creative Branding Showcase 01',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'HD Graphic',
-        url: 'https://i.postimg.cc/kMKsMvmr/IMG-20220218-WA0146.jpg',
-        views: 870,
-        likes: 74,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_img_2',
-        title: 'AI Concept Logo Creation & Vector Art 02',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'AI Concept',
-        url: 'https://i.postimg.cc/VN2dqrJY/Chat-GPT-Image-Aug-26-2026-09-19-59-AM.png',
-        views: 920,
-        likes: 80,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_img_3',
-        title: 'Premium Corporate Identity & Typography 03',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Vector Logo',
-        url: 'https://i.postimg.cc/Wp8D7dmV/Untitled-3.png',
-        views: 810,
-        likes: 68,
-        date: '2026-08-26'
-      },
-      {
-        id: 'logo_img_4',
-        title: 'Commercial Business Logo Design Portfolio 04',
-        category: 'लोगो डिझाईन (Logo Design)',
-        tag: 'Identity Pack',
-        url: 'https://i.postimg.cc/d3Y3fbmP/02-54-20-PM.jpg',
-        views: 890,
-        likes: 78,
-        date: '2026-08-26'
-      },
-      {
-        id: 'v_ad_1',
-        title: 'New Aryan Mobile | Deccan Chauk Phaltan | Vivo X 70 Series 5G Booking start now | Ktimes Media',
-        category: 'व्हिडिओ जाहिराती (Video Ads)',
-        tag: 'TV Commercial',
-        url: 'https://www.youtube.com/watch?v=loR-ygqALnY',
-        views: 2400,
-        likes: 210,
-        date: '2026-08-26'
-      },
-      {
-        id: 'v_ad_2',
-        title: 'Hotel Krushnai | Someshwarnagar | Solaskar Sir | Ktimes Media |Sudhir Nemane |Yogesh Yadav',
-        category: 'व्हिडिओ जाहिराती (Video Ads)',
-        tag: 'HD Promo',
-        url: 'https://www.youtube.com/watch?v=Jm2BT-F4izk',
-        views: 1950,
-        likes: 180,
-        date: '2026-08-26'
-      },
-      {
-        id: 'vo_1',
-        title: 'Ktimes Jingles,Maharashtra | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'ऑडिओ / व्हॉईस ओव्हर (Voice Over)',
-        tag: 'Voice Over',
-        url: 'https://www.youtube.com/watch?v=saXEnGBKg6w',
-        views: 1720,
-        likes: 165,
-        date: '2026-08-26'
-      },
-      {
-        id: 'sh_1',
-        title: 'Sanvi Vadapav Miniature Ad | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Reels / Shorts',
-        tag: 'Miniature Ad',
-        url: 'https://www.youtube.com/watch?v=E8QblWt3dl8',
-        views: 3100,
-        likes: 380,
-        date: '2026-08-26'
-      },
-      {
-        id: 'sh_2',
-        title: 'Aarambh Gold Finance,Phaltan | Special TVC | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Reels / Shorts',
-        tag: 'Gold Ad',
-        url: 'https://www.youtube.com/watch?v=6xfMdS4Vozk',
-        views: 2850,
-        likes: 310,
-        date: '2026-08-26'
-      },
-      {
-        id: 'sh_3',
-        title: 'Aarambh Gold Finance,Phaltan| Motu Patlu Video | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Reels / Shorts',
-        tag: 'Animation 3D',
-        url: 'https://www.youtube.com/watch?v=1V-uKV4zhN8',
-        views: 3400,
-        likes: 420,
-        date: '2026-08-26'
-      },
-      {
-        id: 'sh_4',
-        title: 'Ktimes Energy Drink 3D ad | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Reels / Shorts',
-        tag: '3D Promo',
-        url: 'https://www.youtube.com/watch?v=dU0V7csxGRo',
-        views: 2200,
-        likes: 245,
-        date: '2026-08-26'
-      },
-      {
-        id: 'sh_5',
-        title: 'Ktimes Energy Drink 3D ad 02 | Marathi AI Video Advertisement | KTimes Media',
-        category: 'Reels / Shorts',
-        tag: '3D VFX',
-        url: 'https://www.youtube.com/watch?v=utrMgSFmofQ',
-        views: 2050,
-        likes: 215,
-        date: '2026-08-26'
-      },
-      {
-        id: 'fest_1',
-        title: 'Swarnmayi Paithani,Panvel | Marathi Rakshabandhan Festival AI Video Advertisement | KTimes Media',
-        category: 'फेस्टिवल व्हिडिओ',
-        tag: 'Rakhi Special',
-        url: 'https://www.youtube.com/watch?v=bERsNsoJMjQ',
-        views: 2600,
-        likes: 290,
-        date: '2026-08-26'
-      },
-      {
-        id: 'fest_2',
-        title: 'Shreyash Jewellers,Pandharpur| Marathi Shivjayanti Festival AI Video Advertisement | KTimes Media',
-        category: 'फेस्टिवल व्हिडिओ',
-        tag: 'Shivjayanti',
-        url: 'https://www.youtube.com/watch?v=_zKcZJtv6R0',
-        views: 3100,
-        likes: 360,
-        date: '2026-08-26'
-      },
-      {
-        id: 'fest_3',
-        title: 'Shivshakti Jewelers,Atpadi,Sangali | Marathi Navratri Festival AI Video Advertisement | KTimes Media',
-        category: 'फेस्टिवल व्हिडिओ',
-        tag: 'Navratri Ad',
-        url: 'https://www.youtube.com/watch?v=ilPFtUv5zLQ',
-        views: 2450,
-        likes: 275,
-        date: '2026-08-26'
-      },
-      {
-        id: 'fest_4',
-        title: 'Mahalaxmi Jewllers,Kalyan West | Marathi Festival AI Video Advertisement | KTimes Media',
-        category: 'फेस्टिवल व्हिडिओ',
-        tag: 'Festival TVC',
-        url: 'https://www.youtube.com/watch?v=TauLIqsuExY',
-        views: 2100,
-        likes: 230,
-        date: '2026-08-26'
-      },
-      {
-        id: 'fest_5',
-        title: 'PM Jewellers,Atpadi | Marathi Rakshabandhan Festival AI Video Advertisement | KTimes Media',
-        category: 'फेस्टिवल व्हिडिओ',
-        tag: 'Festival Promo',
-        url: 'https://www.youtube.com/watch?v=iRCziZJZpV4',
-        views: 2350,
-        likes: 260,
-        date: '2026-08-26'
-      },
-      {
-        id: 'bday_1',
-        title: 'Ktimes Birthday Special Song | Special Wishes | Ktimes Media',
-        category: 'वाढदिवस गाणी',
-        tag: 'Birthday Special',
-        url: 'https://www.youtube.com/shorts/h6zFCqx_9rE',
-        views: 2780,
-        likes: 310,
-        date: '2026-08-26'
-      }
-    ];
-
-    let currentPin = localStorage.getItem('ktimes_admin_pin') || '7171';
-    let categories = DEFAULT_CATEGORIES;
-    let socialLinks = MASTER_SOCIALS;
-    let offerSettings = MASTER_OFFER;
-    let userLikedList = JSON.parse(localStorage.getItem('ktimes_user_likes')) || [];
+    let appData = loadAppData();
+    let userLikedList = loadUserLikes();
     let activeCategory = 'All';
+    let searchQuery = '';
+    let sortMode = 'default';
     let isAdminLoggedIn = false;
+    let hasLocalChanges = false;
+    let deferredInstallPrompt = null;
+    let confirmCallback = null;
 
-    function getStoredSamples() {
-      const stored = localStorage.getItem('ktimes_samples_db');
-      if (stored) {
-        try {
-          const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const combined = [...MASTER_SAMPLES];
-            parsed.forEach(p => {
-              if (!combined.some(c => c.id === p.id) && p.id !== 'ai_2') combined.push(p);
-            });
-            return combined;
-          }
-        } catch (e) {}
-      }
-      return MASTER_SAMPLES;
+    // ---------- SAFE STORAGE HELPERS ----------
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
-    function saveStoredSamples(data) {
-      localStorage.setItem('ktimes_samples_db', JSON.stringify(data));
-      renderSamples();
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.samples) && Array.isArray(parsed.categories)) {
+            hasLocalChanges = true;
+            return {
+              ...deepClone(INITIAL_APP_DATA),
+              ...parsed,
+              studio: { ...INITIAL_APP_DATA.studio, ...(parsed.studio || {}) },
+              socials: { ...INITIAL_APP_DATA.socials, ...(parsed.socials || {}) },
+              offer: { ...INITIAL_APP_DATA.offer, ...(parsed.offer || {}) }
+            };
+          }
+        }
+      } catch (e) {}
+      return deepClone(INITIAL_APP_DATA);
+    }
+
+    function persistAppData() {
+      hasLocalChanges = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {}
+      updateUnsavedNotice();
+    }
+
+    function loadUserLikes() {
+      try {
+        const raw = localStorage.getItem(LIKES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistUserLikes() {
+      try {
+        localStorage.setItem(LIKES_KEY, JSON.stringify(userLikedList));
+      } catch (e) {}
+    }
+
+    function safeLucide() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) {}
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ---------- TOAST & CONFIRM MODALS ----------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = type === 'error'
+        ? 'bg-red-700 text-white'
+        : type === 'info'
+        ? 'bg-slate-900 text-white'
+        : 'bg-emerald-600 text-white';
+      const el = document.createElement('div');
+      el.className = `${colors} px-4 py-2.5 rounded-xl shadow-xl text-xs font-bold toast-anim text-center pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function openConfirm(message, onOk) {
+      confirmCallback = onOk;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      confirmCallback = null;
+      const m = document.getElementById('confirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('लिंक कॉपी झाली! ✓');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('लिंक कॉपी झाली! ✓');
+      } catch (e) {
+        showToast('कॉपी करता आले नाही', 'error');
+      }
+      ta.remove();
+    }
+
+    // ---------- PWA SERVICE WORKER & TRUE 1-CLICK INSTALL ----------
+    function isAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /WhatsApp|FBAN|FBAV|Instagram|Line|MicroMessenger|Snapchat/i.test(ua);
+    }
+
+    function isIOS() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    }
+
+    function isAndroid() {
+      return /Android/i.test(navigator.userAgent);
+    }
+
+    function updateInstallButtonsUI() {
+      const btn = document.getElementById('pwaInstallBtn');
+      const txt = document.getElementById('pwaInstallBtnText');
+      const banner = document.getElementById('floatingInstallBanner');
+      if (isAppInstalled()) {
+        if (txt) txt.textContent = 'इंस्टॉल ✓';
+        if (btn) {
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          btn.classList.add('bg-emerald-100', 'text-emerald-800');
+        }
+        if (banner) banner.classList.add('hidden');
+      } else if (deferredInstallPrompt) {
+        if (txt) txt.textContent = 'इंस्टॉल करा';
+        if (banner && !sessionStorage.getItem('kt_banner_closed')) {
+          banner.classList.remove('hidden');
+        }
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtonsUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallButtonsUI();
+      showToast('Ktimes Media App यशस्वीरित्या इंस्टॉल झाले! 🎉');
+    });
+
+    async function handleDirectInstall() {
+      if (isAppInstalled()) {
+        showToast('अ‍ॅप आधीच तुमच्या डिव्हाइसवर इंस्टॉल आहे ✓', 'info');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('अ‍ॅप इंस्टॉल होत आहे...');
+            deferredInstallPrompt = null;
+            updateInstallButtonsUI();
+          } else {
+            showToast('इंस्टॉल रद्द केले. तुम्ही कधीही पुन्हा क्लिक करू शकता.', 'info');
+          }
+          return;
+        } catch (err) {}
+      }
+      openSmartInstallModal();
+    }
+
+    function openSmartInstallModal() {
+      const modal = document.getElementById('installModal');
+      const body = document.getElementById('installModalBody');
+      const liveUrl = (appData.studio.appUrl || 'https://ktimes-media-app.vercel.app/').replace(/^https?:\/\//, '');
+      const fullUrl = appData.studio.appUrl || 'https://ktimes-media-app.vercel.app/';
+
+      if (isInAppBrowser() && isAndroid()) {
+        const chromeIntent = `intent://${liveUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+        body.innerHTML = `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-900">
+            <p class="font-bold m-0">तुम्ही ही लिंक WhatsApp / Social App च्या आत उघडली आहे.</p>
+            <p class="mt-1 m-0">डायरेक्ट 1-क्लिक इंस्टॉलसाठी खालील बटणावर टॅप करून Chrome मध्ये उघडा:</p>
+          </div>
+          <a href="${chromeIntent}" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm shadow-md">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Chrome मध्ये उघडा (Direct Install)</span>
+          </a>
+          <button type="button" id="modalCopyAppUrlBtn" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl border-0">अ‍ॅप लिंक कॉपी करा</button>
+        `;
+      } else if (isIOS()) {
+        body.innerHTML = `
+          <p class="font-bold text-slate-900 text-sm m-0">iPhone / iPad वर अ‍ॅप इंस्टॉल करा:</p>
+          <ol class="list-decimal pl-4 space-y-2 text-slate-700">
+            <li>Safari ब्राउझरमध्ये खालील <strong>Share (⬆️)</strong> आयकॉनवर टॅप करा.</li>
+            <li>खाली स्क्रोल करून <strong>"Add to Home Screen"</strong> निवडा आणि <strong>Add</strong> करा.</li>
+          </ol>
+          <button type="button" id="modalCopyAppUrlBtn" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl border-0">अ‍ॅप लिंक कॉपी करा</button>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-900 space-y-1">
+            <p class="font-bold m-0">डायरेक्ट इंस्टॉल (Mobile व PC Chrome/Edge):</p>
+            <p class="m-0">जसे हे अ‍ॅप <strong>Vercel Live लिंकवर</strong> Chrome किंवा Edge मध्ये उघडेल, या <strong>"इंस्टॉल"</strong> बटणावर क्लिक करताच थेट इंस्टॉल पॉपअप येईल.</p>
+          </div>
+          <div class="space-y-1.5 text-slate-600">
+            <p class="m-0"><strong>PC वर पर्यायी सोपा मार्ग:</strong> अ‍ॅड्रेस बारच्या उजव्या कोपऱ्यात असलेला <strong>Install (🖥️⬇️)</strong> आयकॉन दाबा.</p>
+            <p class="m-0"><strong>मोबाईलवर:</strong> लिंक Chrome मध्ये उघडा आणि हिरव्या <strong>इंस्टॉल</strong> बटणावर टॅप करा.</p>
+          </div>
+          <div class="flex gap-2">
+            <a href="${escapeHtml(fullUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-center">Live App उघडा</a>
+            <button type="button" id="modalCopyAppUrlBtn" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl border-0">लिंक कॉपी करा</button>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      safeLucide();
+      const copyBtn = document.getElementById('modalCopyAppUrlBtn');
+      if (copyBtn) copyBtn.addEventListener('click', () => copyTextToClipboard(fullUrl));
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById('installModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (nw) {
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  showToast('नवीन अपडेट उपलब्ध! रिफ्रेश बटण दाबा.', 'info');
+                }
+              });
+            }
+          });
+        }).catch(() => {});
+      }
+    }
+
+    // ---------- WORKING REFRESH BUTTON (Mobile + PC without wiping admin data!) ----------
+    async function triggerAppRefresh() {
+      const icon = document.getElementById('refreshBtnIcon');
+      if (icon) icon.classList.add('spinning');
+      showToast('नवीन अपडेट्स तपासत आहे...', 'info');
+
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch (e) {}
+
+      setTimeout(() => {
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const url = new URL(location.href);
+          url.searchParams.set('v', Date.now().toString());
+          window.location.replace(url.toString());
+        } else {
+          renderAll();
+          if (icon) icon.classList.remove('spinning');
+          showToast('अ‍ॅप यशस्वीरित्या रिफ्रेश झाले! ✓');
+        }
+      }, 500);
+    }
+
+    // ---------- RENDER UI SECTIONS ----------
+    function renderHeaderAndFooter() {
+      document.getElementById('headerNameRed').textContent = appData.studio.nameRed || 'Ktimes';
+      document.getElementById('headerNameDark').textContent = appData.studio.nameDark || 'Media';
+      document.getElementById('headerTagline').textContent = appData.studio.tagline || 'Audio & Video Production Studio';
+      document.getElementById('bottomCallLink').href = 'tel:' + (appData.studio.phone || '9422337471');
+      document.getElementById('footerBrandText').textContent = `© ${appData.studio.nameRed} ${appData.studio.nameDark} — ${appData.studio.location}. ${appData.studio.slogan}`;
     }
 
     function renderSocialIconsBar() {
       const bar = document.getElementById('socialIconsBar');
+      const s = appData.socials;
       bar.innerHTML = `
-        <div class="flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-sm shrink-0">
+        <div class="flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-sm shrink-0">
           <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-600"></i>
-          <span>साखरवाडी (फलटण)</span>
+          <span>${escapeHtml(appData.studio.location)}</span>
         </div>
-        <a href="${socialLinks.wa_comm}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-bold shadow-sm hover:bg-emerald-700 transition shrink-0">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92z"/></svg>
-          कम्युनिटी
+        <a href="${escapeHtml(s.wa_comm || '#')}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-bold shadow-sm hover:bg-emerald-700 transition shrink-0">
+          <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92z"/></svg>
+          <span>कम्युनिटी</span>
         </a>
         <div class="flex items-center gap-1.5 shrink-0">
-          <a href="${socialLinks.wa_chan}" target="_blank" rel="noopener noreferrer" title="WhatsApp Chat" class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shadow-sm hover:scale-110 transition"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.12-1.33c1.43.82 3.09 1.33 4.88 1.33 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
-          <a href="${socialLinks.yt}" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-7 h-7 rounded-lg bg-[#FF0000] text-white flex items-center justify-center shadow-sm hover:scale-110 transition"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-          <a href="${socialLinks.insta}" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-sm hover:scale-110 transition"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a href="${socialLinks.fb}" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-7 h-7 rounded-lg bg-[#1877F2] text-white flex items-center justify-center shadow-sm hover:scale-110 transition"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="${escapeHtml(s.wa_chan || '#')}" target="_blank" rel="noopener noreferrer" title="WhatsApp Chat" class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
+            <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.12-1.33c1.43.82 3.09 1.33 4.88 1.33 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+          <a href="${escapeHtml(s.yt || '#')}" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-7 h-7 rounded-lg bg-[#FF0000] text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
+            <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="${escapeHtml(s.insta || '#')}" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-7 h-7 rounded-lg bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
+            <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="${escapeHtml(s.fb || '#')}" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-7 h-7 rounded-lg bg-[#1877F2] text-white flex items-center justify-center shadow-sm hover:scale-105 transition">
+            <svg width="14" height="14" class="fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
         </div>
       `;
-      lucide.createIcons();
     }
 
     function renderOfferBanner() {
       const banner = document.getElementById('offerBannerSection');
-      if (offerSettings.bannerImg && offerSettings.bannerImg.trim() !== "") {
+      const o = appData.offer;
+      if (o.enabled === false) {
+        banner.innerHTML = '';
+        return;
+      }
+      const waNum = appData.studio.whatsapp || '919422337471';
+      if (o.bannerImg && o.bannerImg.trim() !== '') {
         banner.innerHTML = `
           <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
-            <img src="${offerSettings.bannerImg}" alt="Offer Banner" class="w-full h-auto object-cover max-h-[340px]">
-            <div class="p-3 bg-white flex items-center justify-between border-t border-slate-100">
-              <a href="https://wa.me/919422337471?text=मी%20ऑफर%20बॅनर%20पाहिला%20आहे" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl shadow flex items-center gap-1.5">
-                <i data-lucide="message-circle" class="w-4 h-4"></i> ऑफर बुक करा
+            <img src="${escapeHtml(o.bannerImg)}" alt="Festival Offer Banner" class="w-full h-auto object-cover max-h-[320px] block" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden p-5 md:p-6 text-white" style="background: linear-gradient(135deg, #581c87, #991b1b);">
+              <span class="bg-yellow-400 text-purple-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block mb-1">★ चालू ऑफर</span>
+              <h2 class="baloo-k text-xl md:text-2xl font-bold leading-snug text-white m-0">${escapeHtml(o.title)}</h2>
+              <p class="text-xs md:text-sm text-purple-100 mt-1 m-0">${escapeHtml(o.sub)}</p>
+            </div>
+            <div class="p-3 bg-white flex items-center justify-between border-t border-slate-100 gap-2">
+              <a href="https://wa.me/${waNum}?text=${encodeURIComponent('मी ऑफर बॅनर पाहिला आहे')}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow flex items-center gap-1.5 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>ऑफर बुक करा</span>
               </a>
-              <div class="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg">
                 <i data-lucide="eye" class="w-3.5 h-3.5 text-red-600"></i>
-                <span>${offerSettings.views || 3480} व्हिजिटर्स</span>
+                <span>${Number(o.views || 3480).toLocaleString('en-IN')} व्हिजिटर्स</span>
               </div>
             </div>
           </div>
         `;
       } else {
         banner.innerHTML = `
-          <div class="rounded-2xl p-5 md:p-6 text-white shadow-lg border border-white/20 space-y-3" style="background-color: #581c87;">
+          <div class="rounded-2xl p-5 md:p-6 text-white shadow-lg border border-white/20" style="background: linear-gradient(135deg, #581c87, #991b1b);">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div class="space-y-1">
-                <span class="bg-yellow-400 text-purple-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block">✨ चालू ऑफर</span>
-                <h2 class="baloo-k text-xl md:text-2xl font-bold leading-snug text-white">${offerSettings.title}</h2>
-                <p class="text-xs md:text-sm text-purple-100">${offerSettings.sub}</p>
+                <span class="bg-yellow-400 text-purple-950 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-block">★ चालू ऑफर</span>
+                <h2 class="baloo-k text-xl md:text-2xl font-bold leading-snug text-white m-0">${escapeHtml(o.title)}</h2>
+                <p class="text-xs md:text-sm text-purple-100 m-0">${escapeHtml(o.sub)}</p>
               </div>
-              <a href="https://wa.me/919422337471?text=मी%20फेस्टिव्हल%20ऑफर%20विषयी%20चौकशी%20करत%20आहे" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white text-slate-900 hover:bg-yellow-300 rounded-xl font-black text-xs md:text-sm flex items-center gap-1.5 shadow transition">
-                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> ऑफर बुक करा
+              <a href="https://wa.me/${waNum}?text=${encodeURIComponent('मी फेस्टिव्हल ऑफरविषयी चौकशी करत आहे')}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white text-slate-900 hover:bg-yellow-300 rounded-xl font-black text-xs md:text-sm flex items-center justify-center gap-1.5 shadow transition shrink-0">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                <span>ऑफर बुक करा</span>
               </a>
             </div>
           </div>
         `;
       }
-      lucide.createIcons();
     }
 
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabsContainer');
       const select = document.getElementById('sampleCategory');
-      const adminList = document.getElementById('adminCategoryList');
-      
       container.innerHTML = '';
-      select.innerHTML = '';
-      if (adminList) adminList.innerHTML = '';
+      if (select) select.innerHTML = '';
 
-      categories.forEach((cat, index) => {
+      appData.categories.forEach((cat) => {
+        const count = cat === 'All'
+          ? appData.samples.length
+          : appData.samples.filter(s => (s.category || '').trim() === cat.trim()).length;
         const isActive = activeCategory === cat;
         const btn = document.createElement('button');
-        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1 ${
-          isActive ? 'bg-red-700 text-white shadow-md border border-red-700' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+        btn.type = 'button';
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+          isActive
+            ? 'bg-red-700 text-white shadow-md border border-red-700'
+            : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
         }`;
-        btn.innerText = cat;
-        btn.onclick = () => { activeCategory = cat; renderCategoryTabs(); renderSamples(); };
+        btn.innerHTML = `<span>${escapeHtml(cat)}</span><span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'}">${count}</span>`;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderCategoryTabs();
+          renderSamples();
+        });
         container.appendChild(btn);
 
-        if (cat !== 'All') {
+        if (select && cat !== 'All') {
           const opt = document.createElement('option');
           opt.value = cat;
-          opt.innerText = cat;
+          opt.textContent = cat;
           select.appendChild(opt);
-
-          if (adminList) {
-            const itemRow = document.createElement('div');
-            itemRow.className = 'flex items-center justify-between bg-white border border-amber-200 px-2.5 py-1.5 rounded-lg text-slate-800 text-xs shadow-sm';
-            itemRow.innerHTML = `
-              <span class="font-semibold">${cat}</span>
-              <button onclick="deleteCategory(${index})" class="p-1 text-red-500 hover:bg-red-50 rounded" title="डिलीट करा"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-            `;
-            adminList.appendChild(itemRow);
-          }
         }
       });
-      lucide.createIcons();
     }
 
-    function addNewCategory() {
-      const input = document.getElementById('newCategoryInput');
-      const val = input.value.trim();
-      if (!val || categories.includes(val)) return;
-      categories.push(val);
-      localStorage.setItem('ktimes_categories_db', JSON.stringify(categories));
-      input.value = '';
-      renderCategoryTabs();
+    function detectMediaType(url) {
+      if (!url) return 'link';
+      if (url.includes('youtube.com') || url.includes('youtu.be')) return 'youtube';
+      if (url.match(/\.(jpeg|jpg|gif|png|webp|svg)(\?|$)/i) || url.includes('postimg.cc')) return 'image';
+      if (url.match(/\.(mp3|wav|ogg|m4a)(\?|$)/i)) return 'audio';
+      if (url.includes('instagram.com')) return 'instagram';
+      return 'link';
     }
 
-    function deleteCategory(index) {
-      categories.splice(index, 1);
-      localStorage.setItem('ktimes_categories_db', JSON.stringify(categories));
-      renderCategoryTabs();
-      renderSamples();
-    }
-
-    function filterCategoryBySlug(slug) {
-      const found = categories.find(c => c.includes(slug));
-      if (found) {
-        activeCategory = found;
-        renderCategoryTabs();
-        renderSamples();
-        window.scrollTo({top: 220, behavior: 'smooth'});
-      }
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      if (url.includes('youtu.be/')) return url.split('youtu.be/')[1].split(/[?&#/]/)[0];
+      if (url.includes('watch?v=')) return url.split('watch?v=')[1].split(/[?&#/]/)[0];
+      if (url.includes('shorts/')) return url.split('shorts/')[1].split(/[?&#/]/)[0];
+      if (url.includes('embed/')) return url.split('embed/')[1].split(/[?&#/]/)[0];
+      return '';
     }
 
     function formatMediaEmbed(url) {
-      if (!url) return '';
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        let videoId = '';
-        if (url.includes('youtu.be/')) videoId = url.split('youtu.be/')[1].split(/[?#&]/)[0];
-        else if (url.includes('watch?v=')) videoId = url.split('watch?v=')[1].split(/[&#]/)[0];
-        else if (url.includes('shorts/')) videoId = url.split('shorts/')[1].split(/[?#&]/)[0];
-
-        if (videoId) {
+      const type = detectMediaType(url);
+      if (type === 'youtube') {
+        const vid = extractYouTubeId(url);
+        if (vid) {
           return `
-            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black shadow-inner">
-              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="space-y-1.5">
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 shadow-inner">
+                <iframe class="w-full h-full border-0" loading="lazy" src="https://www.youtube-nocookie.com/embed/${escapeHtml(vid)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <a href="https://youtube.com/watch?v=${escapeHtml(vid)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-red-600 font-bold hover:underline">YouTube वर उघडा ↗</a>
             </div>
-            <a href="https://youtube.com/watch?v=${videoId}" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-red-600 font-bold hover:underline">YouTube वर उघडा ↗</a>
           `;
         }
       }
-      if (url.match(/\.(jpeg|jpg|gif|png|webp|svg)($|\?)/i) || url.includes('postimg.cc')) {
+      if (type === 'image') {
         return `
           <div class="w-full aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center p-2">
-            <img src="${url}" alt="Preview" class="max-h-full max-w-full object-contain rounded-lg shadow-sm">
+            <img src="${escapeHtml(url)}" alt="Sample Preview" loading="lazy" class="max-h-full max-w-full object-contain rounded-lg shadow-sm">
           </div>
         `;
       }
-      return `<a href="${url}" target="_blank" class="text-xs text-blue-600 font-bold underline">लिंक उघडा ↗</a>`;
+      if (type === 'audio') {
+        return `
+          <div class="w-full rounded-xl bg-gradient-to-r from-red-50 to-amber-50 border border-red-100 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-red-700 font-bold text-xs">
+              <i data-lucide="music" class="w-4 h-4"></i>
+              <span>ऑडिओ सॅम्पल ऐका</span>
+            </div>
+            <audio controls class="w-full h-9" preload="none" src="${escapeHtml(url)}"></audio>
+          </div>
+        `;
+      }
+      return `
+        <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-8 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs text-blue-700 font-bold transition">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span>सॅम्पल लिंक उघडा ↗</span>
+        </a>
+      `;
     }
 
     function renderSamples() {
       const grid = document.getElementById('samplesGrid');
       const empty = document.getElementById('emptyState');
-      const samples = getStoredSamples();
+      const waNum = appData.studio.whatsapp || '919422337471';
 
-      const filtered = activeCategory === 'All' 
-        ? samples 
-        : samples.filter(s => s.category && s.category.trim() === activeCategory.trim());
+      let list = appData.samples.filter(s => {
+        const matchCat = activeCategory === 'All' || (s.category || '').trim() === activeCategory.trim();
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q ||
+          (s.title || '').toLowerCase().includes(q) ||
+          (s.category || '').toLowerCase().includes(q) ||
+          (s.tag || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (sortMode === 'views') {
+        list = [...list].sort((a, b) => (b.views || 0) - (a.views || 0));
+      } else if (sortMode === 'likes') {
+        list = [...list].sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      } else if (sortMode === 'newest') {
+        list = [...list].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      }
+
+      const countBadge = document.getElementById('samplesCountBadge');
+      const filterLbl = document.getElementById('activeFilterLabel');
+      if (countBadge) countBadge.textContent = `${list.length} सॅम्पल्स`;
+      if (filterLbl) filterLbl.textContent = searchQuery ? `शोध: "${searchQuery}"` : activeCategory;
 
       grid.innerHTML = '';
-      if (!filtered || filtered.length === 0) {
+      if (list.length === 0) {
         empty.classList.remove('hidden');
       } else {
         empty.classList.add('hidden');
-        filtered.forEach(item => {
+        list.forEach((item) => {
           const isLiked = userLikedList.includes(item.id);
           const card = document.createElement('div');
-          card.className = "bg-white border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3 relative";
+          card.className = 'kt-card';
           card.innerHTML = `
             <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-50 text-red-700 border border-red-100">
-                  ${item.tag || item.category || 'HD Production'}
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-50 text-red-700 border border-red-100 truncate">
+                  ${escapeHtml(item.tag || item.category || 'HD Production')}
                 </span>
-                <span class="text-[10px] font-medium text-slate-400">${item.date || 'Active'}</span>
+                <span class="text-[10px] font-medium text-slate-400 shrink-0">${escapeHtml(item.date || 'Active')}</span>
               </div>
-              <h3 class="font-bold text-slate-900 text-sm leading-snug">${item.title}</h3>
-              
+              <h3 class="font-bold text-slate-900 text-sm leading-snug m-0">${escapeHtml(item.title)}</h3>
               ${formatMediaEmbed(item.url)}
-
               <div class="flex items-center justify-between pt-1 text-xs font-bold">
                 <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700">
                   <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600"></i>
-                  <span>${item.views || 450} व्ह्यूज</span>
+                  <span>${Number(item.views || 450).toLocaleString('en-IN')} व्ह्यूज</span>
                 </div>
-
-                <button onclick="toggleLike('${item.id}')" class="heart-btn flex items-center gap-1.5 px-3 py-1 rounded-lg border transition ${isLiked ? 'bg-rose-50 border-rose-200 text-rose-600 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-rose-50'}">
+                <button type="button" data-like-id="${escapeHtml(item.id)}" class="heart-btn flex items-center gap-1.5 px-3 py-1 rounded-lg border transition ${isLiked ? 'bg-rose-50 border-rose-200 text-rose-600 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-rose-50'}">
                   <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-rose-600 text-rose-600' : 'text-slate-400'}"></i>
-                  <span>${item.likes || 42}</span>
+                  <span>${Number(item.likes || 42)}</span>
                 </button>
               </div>
             </div>
-            
             <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button onclick="openSmartShare('${item.title.replace(/'/g, "\\'")}', '${item.url.replace(/'/g, "\\'")}')" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
-                <i data-lucide="share-2" class="w-3.5 h-3.5 text-red-600"></i> शेअर करा
+              <button type="button" data-share-id="${escapeHtml(item.id)}" class="share-sample-btn flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition border-0">
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-red-600"></i>
+                <span>शेअर करा</span>
               </button>
-              
-              <a href="https://wa.me/919422337471?text=मला%20या%20सॅम्पलसारखे%20काम%20करायचे%20आहे:%20${encodeURIComponent(item.title)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1 shadow-sm transition">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp चौकशी
+              <a href="https://wa.me/${waNum}?text=${encodeURIComponent('मला या सॅम्पलसारखे काम करायचे आहे: ' + item.title)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1 shadow-sm transition">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp चौकशी</span>
               </a>
-              ${isAdminLoggedIn ? `<button onclick="deleteSample('${item.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
             </div>
           `;
           grid.appendChild(card);
         });
       }
-      lucide.createIcons();
+      safeLucide();
     }
 
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonialsGrid');
+      grid.innerHTML = appData.testimonials.map(t => `
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10 space-y-2">
+          <div class="text-yellow-400 text-sm">${'★'.repeat(t.stars || 5)}</div>
+          <p class="text-xs text-slate-200 m-0">"${escapeHtml(t.quote)}"</p>
+          <div class="text-[11px] font-bold text-red-300">— ${escapeHtml(t.author)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderHeaderAndFooter();
+      renderSocialIconsBar();
+      renderOfferBanner();
+      renderCategoryTabs();
+      renderSamples();
+      renderTestimonials();
+      if (isAdminLoggedIn) renderAdminPanels();
+      safeLucide();
+    }
+
+    // ---------- LIKE & SHARE ----------
     function toggleLike(id) {
-      const list = getStoredSamples();
-      const item = list.find(s => s.id === id);
+      const item = appData.samples.find(s => s.id === id);
       if (!item) return;
       if (userLikedList.includes(id)) {
         userLikedList = userLikedList.filter(x => x !== id);
@@ -1007,129 +1738,678 @@
         userLikedList.push(id);
         item.likes = (item.likes || 0) + 1;
       }
-      localStorage.setItem('ktimes_user_likes', JSON.stringify(userLikedList));
-      saveStoredSamples(list);
+      persistUserLikes();
+      persistAppData();
+      renderSamples();
+      if (isAdminLoggedIn) updateAdminStats();
     }
 
+    let currentShareText = '';
     function openSmartShare(title, mediaUrl) {
-      const appUrl = "https://ktimes-media-app.vercel.app/";
-      const shareText = `🎬 *के टाईम्स मिडिया - व्यावसायिक प्रॉडक्शन*\n\n📌 *विषय:* ${title}\n🔗 *सॅम्पल पहा:* ${mediaUrl}\n\n📱 *आमचे ॲप व इतर सॅम्पल्स पहा:* \n${appUrl}\n\n📍 *पत्ता:* साखरवाडी (फलटण), सातारा\n📞 *थेट संपर्क:* 9422337471`;
+      const appUrl = appData.studio.appUrl || 'https://ktimes-media-app.vercel.app/';
+      const shareText = `🎬 *${appData.studio.marathiName} - व्यावसायिक प्रॉडक्शन*\n\n✨ *विषय:* ${title}\n🔗 *सॅम्पल पहा:* ${mediaUrl}\n\n📱 *आमचे अ‍ॅप व इतर सॅम्पल्स पहा:*\n${appUrl}\n\n📍 *पत्ता:* ${appData.studio.location}\n📞 *थेट संपर्क:* ${appData.studio.phone}`;
+      currentShareText = shareText;
 
-      document.getElementById('shareModalTitle').innerText = title;
-
-      // 1. WhatsApp
+      document.getElementById('shareModalTitle').textContent = title;
       document.getElementById('shareWaBtn').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
-      
-      // 2. Telegram
       document.getElementById('shareTgBtn').href = `https://t.me/share/url?url=${encodeURIComponent(mediaUrl)}&text=${encodeURIComponent(shareText)}`;
-
-      // 3. Facebook
       document.getElementById('shareFbBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(mediaUrl)}`;
-      
-      // 4. X (Twitter)
       document.getElementById('shareXBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-      
-      // 5. LinkedIn
       document.getElementById('shareInBtn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(mediaUrl)}`;
-
-      // 6. Email
       document.getElementById('shareMailBtn').href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(shareText)}`;
-
-      // 7. SMS / Message
       document.getElementById('shareSmsBtn').href = `sms:?body=${encodeURIComponent(shareText)}`;
 
-      document.getElementById('shareModal').classList.remove('hidden');
-      document.getElementById('shareModal').classList.add('flex');
+      const m = document.getElementById('shareModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      safeLucide();
     }
 
     function closeShareModal() {
-      document.getElementById('shareModal').classList.add('hidden');
-      document.getElementById('shareModal').classList.remove('flex');
+      const m = document.getElementById('shareModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
+    // ---------- ADMIN PANEL LOGIC ----------
     function openAdminModal() {
-      document.getElementById('adminModal').classList.remove('hidden');
-      document.getElementById('adminModal').classList.add('flex');
-    }
-    
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.add('hidden');
-      document.getElementById('adminModal').classList.remove('flex');
+      const m = document.getElementById('adminModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('adminPinError').classList.add('hidden');
+      if (isAdminLoggedIn) {
+        renderAdminPanels();
+      } else {
+        setTimeout(() => document.getElementById('adminPinInput').focus(), 80);
+      }
+      safeLucide();
     }
 
-    function verifyAdminPin() {
-      const entered = document.getElementById('adminPinInput').value;
-      if (entered === currentPin) {
-        isAdminLoggedIn = true;
-        document.getElementById('adminLockScreen').classList.add('hidden');
-        document.getElementById('adminUnlockedArea').classList.remove('hidden');
+    function closeAdminModal() {
+      const m = document.getElementById('adminModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('adminTab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tabName;
+        if (active) {
+          btn.className = 'admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-red-700 text-white shadow-sm';
+        } else if (btn.dataset.adminTab === 'publish') {
+          btn.className = 'admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-emerald-100 text-emerald-800 hover:bg-emerald-200';
+        } else {
+          btn.className = 'admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border-0 bg-white text-slate-700 hover:bg-slate-200';
+        }
+      });
+      safeLucide();
+    }
+
+    function updateUnsavedNotice() {
+      const notice = document.getElementById('unsavedNotice');
+      const topBtn = document.getElementById('adminQuickPublishTopBtn');
+      if (hasLocalChanges && isAdminLoggedIn) {
+        if (notice) notice.classList.remove('hidden');
+        if (topBtn) topBtn.classList.remove('hidden');
+      } else {
+        if (notice) notice.classList.add('hidden');
+      }
+    }
+
+    function updateAdminStats() {
+      document.getElementById('statTotalSamples').textContent = appData.samples.length;
+      document.getElementById('statTotalCategories').textContent = Math.max(0, appData.categories.length - 1);
+      const totalViews = appData.samples.reduce((sum, s) => sum + (Number(s.views) || 0), 0);
+      const totalLikes = appData.samples.reduce((sum, s) => sum + (Number(s.likes) || 0), 0);
+      document.getElementById('statTotalViews').textContent = totalViews.toLocaleString('en-IN');
+      document.getElementById('statTotalLikes').textContent = totalLikes.toLocaleString('en-IN');
+    }
+
+    function renderAdminSamplesList() {
+      const container = document.getElementById('adminSampleList');
+      const q = (document.getElementById('adminSampleSearch').value || '').trim().toLowerCase();
+      const filtered = appData.samples.filter(s =>
+        !q || (s.title || '').toLowerCase().includes(q) || (s.category || '').toLowerCase().includes(q)
+      );
+      document.getElementById('adminSampleCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-slate-400 py-4">कोणतेही सॅम्पल सापडले नाही.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map((s) => {
+        const realIdx = appData.samples.findIndex(x => x.id === s.id);
+        const type = detectMediaType(s.url);
+        const badgeColor = type === 'youtube' ? 'bg-red-100 text-red-700' : type === 'image' ? 'bg-purple-100 text-purple-700' : type === 'audio' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-700';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeColor} uppercase">${type}</span>
+                <span class="text-[10px] font-semibold text-slate-500 truncate">${escapeHtml(s.category)}</span>
+              </div>
+              <p class="font-bold text-slate-800 text-xs truncate m-0">${escapeHtml(s.title)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-move-up="${realIdx}" title="वर न्या" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border-0 ${realIdx === 0 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-move-down="${realIdx}" title="खाली न्या" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border-0 ${realIdx === appData.samples.length - 1 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-edit-sample="${escapeHtml(s.id)}" title="एडिट करा" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border-0"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-del-sample="${escapeHtml(s.id)}" title="डिलीट करा" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg border-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      safeLucide();
+    }
+
+    function renderAdminCategoriesList() {
+      const container = document.getElementById('adminCategoryList');
+      container.innerHTML = appData.categories.map((cat, idx) => {
+        if (cat === 'All') return '';
+        const cnt = appData.samples.filter(s => (s.category || '').trim() === cat.trim()).length;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl px-3 py-2 shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-bold text-slate-800 truncate">${escapeHtml(cat)}</span>
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">${cnt} सॅम्पल्स</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-cat-up="${idx}" class="p-1 bg-slate-100 hover:bg-slate-200 rounded-lg border-0 ${idx <= 1 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-cat-down="${idx}" class="p-1 bg-slate-100 hover:bg-slate-200 rounded-lg border-0 ${idx >= appData.categories.length - 1 ? 'opacity-30 pointer-events-none' : ''}"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-cat-del="${idx}" class="p-1 text-red-600 hover:bg-red-50 rounded-lg border-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      safeLucide();
+    }
+
+    function renderAdminTestimonialsList() {
+      const container = document.getElementById('adminTestimonialList');
+      container.innerHTML = appData.testimonials.map((t, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg p-2.5">
+          <div class="min-w-0">
+            <p class="font-bold text-slate-800 m-0">${escapeHtml(t.author)}</p>
+            <p class="text-[11px] text-slate-500 truncate m-0">${escapeHtml(t.quote)}</p>
+          </div>
+          <button type="button" data-del-review="${idx}" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg border-0 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+        </div>
+      `).join('');
+      safeLucide();
+    }
+
+    function populateAdminForms() {
+      document.getElementById('offerEnabledToggle').checked = appData.offer.enabled !== false;
+      document.getElementById('offerBannerTitle').value = appData.offer.title || '';
+      document.getElementById('offerBannerSub').value = appData.offer.sub || '';
+      document.getElementById('offerBannerImgUrl').value = appData.offer.bannerImg || '';
+      document.getElementById('offerBannerViews').value = appData.offer.views || 3480;
+
+      document.getElementById('studioLocationInput').value = appData.studio.location || '';
+      document.getElementById('studioPhoneInput').value = appData.studio.phone || '';
+      document.getElementById('studioTaglineInput').value = appData.studio.tagline || '';
+      document.getElementById('studioAppUrlInput').value = appData.studio.appUrl || '';
+
+      document.getElementById('link_wa_comm').value = appData.socials.wa_comm || '';
+      document.getElementById('link_wa_chan').value = appData.socials.wa_chan || '';
+      document.getElementById('link_yt').value = appData.socials.yt || '';
+      document.getElementById('link_insta').value = appData.socials.insta || '';
+      document.getElementById('link_fb').value = appData.socials.fb || '';
+    }
+
+    function renderAdminPanels() {
+      updateAdminStats();
+      updateUnsavedNotice();
+      renderAdminSamplesList();
+      renderAdminCategoriesList();
+      renderAdminTestimonialsList();
+      populateAdminForms();
+    }
+
+    function resetSampleForm() {
+      document.getElementById('editSampleId').value = '';
+      document.getElementById('sampleForm').reset();
+      document.getElementById('sampleViews').value = 1200;
+      document.getElementById('sampleLikes').value = 45;
+      document.getElementById('sampleFormHeading').textContent = '+ नवीन सॅम्पल जोडा';
+      document.getElementById('sampleSubmitBtn').textContent = '+ सॅम्पल पब्लिश करा';
+      document.getElementById('cancelSampleEditBtn').classList.add('hidden');
+      document.getElementById('urlTypeBadge').textContent = 'लिंक टाका';
+    }
+
+    // ---------- 1-CLICK ZERO-DB PUBLISH: EXPORT UPDATED index.html ----------
+    async function downloadUpdatedIndexHtml() {
+      const startMarker = '/* === KTIMES_DATA_START === */';
+      const endMarker = '/* === KTIMES_DATA_END === */';
+      const safeJson = JSON.stringify(appData, null, 2).replace(/<\/script/gi, '<\\/script');
+      const replacement = `${startMarker}\n    const INITIAL_APP_DATA = ${safeJson};\n    ${endMarker}`;
+
+      let sourceHtml = '';
+      try {
+        if (location.protocol === 'https:' || location.protocol === 'http:') {
+          const resp = await fetch('./index.html', { cache: 'no-store' });
+          if (resp.ok) {
+            const text = await resp.text();
+            if (text.includes(startMarker) && text.includes(endMarker)) {
+              sourceHtml = text;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (!sourceHtml) {
+        const clone = document.documentElement.cloneNode(true);
+        // Strip runtime Tailwind injected style blocks and dynamic DOM state
+        clone.querySelectorAll('style').forEach((st, idx) => {
+          if (idx > 0) st.remove();
+        });
+        ['samplesGrid', 'categoryTabsContainer', 'socialIconsBar', 'offerBannerSection', 'testimonialsGrid', 'adminSampleList', 'adminCategoryList', 'adminTestimonialList', 'toastContainer'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+        ['adminModal', 'installModal', 'shareModal', 'confirmModal', 'floatingInstallBanner'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+        });
+        const lock = clone.querySelector('#adminLockScreen');
+        const unlocked = clone.querySelector('#adminUnlockedArea');
+        if (lock) lock.classList.remove('hidden');
+        if (unlocked) unlocked.classList.add('hidden');
+        sourceHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      const startIdx = sourceHtml.indexOf(startMarker);
+      const endIdx = sourceHtml.indexOf(endMarker);
+      if (startIdx === -1 || endIdx === -1) {
+        showToast('HTML एक्सपोर्ट करताना त्रुटी आली', 'error');
+        return;
+      }
+
+      const finalHtml = sourceHtml.slice(0, startIdx) + replacement + sourceHtml.slice(endIdx + endMarker.length);
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('अपडेटेड index.html डाउनलोड झाले! आता Vercel वर अपलोड करा 🚀');
+    }
+
+    function exportJsonBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ktimes-backup-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('JSON बॅकअप डाउनलोड झाला! ✓');
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    function bindEvents() {
+      // Header & Install & Refresh
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        activeCategory = 'All';
+        searchQuery = '';
+        document.getElementById('desktopSearchInput').value = '';
+        document.getElementById('mobileSearchInput').value = '';
         renderCategoryTabs();
         renderSamples();
-      } else {
-        alert('चुकीचा पिन!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('pwaInstallBtn').addEventListener('click', handleDirectInstall);
+      document.getElementById('footerInstallBtn').addEventListener('click', handleDirectInstall);
+      document.getElementById('bannerInstallActionBtn').addEventListener('click', handleDirectInstall);
+      document.getElementById('bannerInstallCloseBtn').addEventListener('click', () => {
+        document.getElementById('floatingInstallBanner').classList.add('hidden');
+        try { sessionStorage.setItem('kt_banner_closed', '1'); } catch (e) {}
+      });
+      document.getElementById('closeInstallModalBtn').addEventListener('click', closeInstallModal);
+      document.getElementById('appRefreshBtn').addEventListener('click', triggerAppRefresh);
+      document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+      document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
+      document.getElementById('closeShareModalBtn').addEventListener('click', closeShareModal);
+      document.getElementById('shareCopyBtn').addEventListener('click', () => copyTextToClipboard(currentShareText));
+      document.getElementById('footerShareAppBtn').addEventListener('click', () => {
+        openSmartShare(`${appData.studio.marathiName} — Official App`, appData.studio.appUrl || 'https://ktimes-media-app.vercel.app/');
+      });
+
+      // Confirm Modal
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (typeof cb === 'function') cb();
+      });
+
+      // Search & Sort
+      function handleSearch(val) {
+        searchQuery = val;
+        document.getElementById('desktopSearchInput').value = val;
+        document.getElementById('mobileSearchInput').value = val;
+        document.getElementById('desktopSearchClear').classList.toggle('hidden', !val);
+        document.getElementById('mobileSearchClear').classList.toggle('hidden', !val);
+        renderSamples();
       }
+      document.getElementById('desktopSearchInput').addEventListener('input', e => handleSearch(e.target.value));
+      document.getElementById('mobileSearchInput').addEventListener('input', e => handleSearch(e.target.value));
+      document.getElementById('desktopSearchClear').addEventListener('click', () => handleSearch(''));
+      document.getElementById('mobileSearchClear').addEventListener('click', () => handleSearch(''));
+      document.getElementById('sortSamplesSelect').addEventListener('change', e => {
+        sortMode = e.target.value;
+        renderSamples();
+      });
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        activeCategory = 'All';
+        handleSearch('');
+        renderCategoryTabs();
+      });
+
+      // Bottom Mobile Nav
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slug = btn.dataset.navSlug;
+          const found = appData.categories.find(c => c.includes(slug));
+          if (found) {
+            activeCategory = found;
+            renderCategoryTabs();
+            renderSamples();
+            window.scrollTo({ top: 220, behavior: 'smooth' });
+          }
+        });
+      });
+      document.getElementById('bottomNavHomeBtn').addEventListener('click', () => {
+        activeCategory = 'All';
+        renderCategoryTabs();
+        renderSamples();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Delegated clicks on Samples Grid (Like & Share)
+      document.getElementById('samplesGrid').addEventListener('click', (e) => {
+        const likeBtn = e.target.closest('[data-like-id]');
+        if (likeBtn) {
+          toggleLike(likeBtn.dataset.likeId);
+          return;
+        }
+        const shareBtn = e.target.closest('[data-share-id]');
+        if (shareBtn) {
+          const item = appData.samples.find(s => s.id === shareBtn.dataset.shareId);
+          if (item) openSmartShare(item.title, item.url);
+        }
+      });
+
+      // Admin PIN Login
+      document.getElementById('adminPinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('adminPinInput').value.trim();
+        if (entered === String(appData.pin || '7171')) {
+          isAdminLoggedIn = true;
+          document.getElementById('adminLockScreen').classList.add('hidden');
+          document.getElementById('adminUnlockedArea').classList.remove('hidden');
+          document.getElementById('adminQuickPublishTopBtn').classList.remove('hidden');
+          renderAdminPanels();
+          switchAdminTab('dashboard');
+          showToast('अ‍ॅडमिन पॅनल लॉगिन यशस्वी! ✓');
+        } else {
+          document.getElementById('adminPinError').classList.remove('hidden');
+        }
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+      document.querySelectorAll('.jump-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.jumpTab));
+      });
+
+      // Admin Sample URL live type badge
+      document.getElementById('sampleUrl').addEventListener('input', (e) => {
+        const t = detectMediaType(e.target.value.trim());
+        const badge = document.getElementById('urlTypeBadge');
+        const labels = { youtube: 'YouTube व्हिडिओ ✓', image: 'इमेज प्रीव्ह्यू ✓', audio: 'MP3 ऑडिओ प्लेअर ✓', instagram: 'Instagram लिंक ✓', link: 'वेब लिंक ✓' };
+        badge.textContent = e.target.value.trim() ? labels[t] : 'लिंक टाका';
+      });
+
+      // Admin Sample Add / Update
+      document.getElementById('sampleForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editSampleId').value;
+        const title = document.getElementById('sampleTitle').value.trim();
+        const category = document.getElementById('sampleCategory').value;
+        const tag = document.getElementById('sampleTag').value.trim() || category;
+        const url = document.getElementById('sampleUrl').value.trim();
+        const views = parseInt(document.getElementById('sampleViews').value, 10) || 1200;
+        const likes = parseInt(document.getElementById('sampleLikes').value, 10) || 45;
+
+        if (!title || !url) return;
+
+        if (editId) {
+          const idx = appData.samples.findIndex(s => s.id === editId);
+          if (idx !== -1) {
+            appData.samples[idx] = { ...appData.samples[idx], title, category, tag, url, views, likes };
+          }
+          showToast('सॅम्पल अपडेट झाले! ✓');
+        } else {
+          appData.samples.unshift({
+            id: 's_' + Date.now(),
+            title,
+            category,
+            tag,
+            url,
+            views,
+            likes,
+            date: new Date().toISOString().split('T')[0]
+          });
+          showToast('नवीन सॅम्पल पब्लिश झाले! ✓');
+        }
+        persistAppData();
+        resetSampleForm();
+        renderAll();
+      });
+
+      document.getElementById('cancelSampleEditBtn').addEventListener('click', resetSampleForm);
+      document.getElementById('adminSampleSearch').addEventListener('input', renderAdminSamplesList);
+
+      // Admin Sample List actions (Move Up/Down, Edit, Delete)
+      document.getElementById('adminSampleList').addEventListener('click', (e) => {
+        const upBtn = e.target.closest('[data-move-up]');
+        if (upBtn) {
+          const idx = parseInt(upBtn.dataset.moveUp, 10);
+          if (idx > 0) {
+            [appData.samples[idx - 1], appData.samples[idx]] = [appData.samples[idx], appData.samples[idx - 1]];
+            persistAppData();
+            renderAll();
+          }
+          return;
+        }
+        const downBtn = e.target.closest('[data-move-down]');
+        if (downBtn) {
+          const idx = parseInt(downBtn.dataset.moveDown, 10);
+          if (idx < appData.samples.length - 1) {
+            [appData.samples[idx + 1], appData.samples[idx]] = [appData.samples[idx], appData.samples[idx + 1]];
+            persistAppData();
+            renderAll();
+          }
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-sample]');
+        if (editBtn) {
+          const s = appData.samples.find(x => x.id === editBtn.dataset.editSample);
+          if (s) {
+            document.getElementById('editSampleId').value = s.id;
+            document.getElementById('sampleTitle').value = s.title;
+            document.getElementById('sampleCategory').value = s.category;
+            document.getElementById('sampleTag').value = s.tag || '';
+            document.getElementById('sampleUrl').value = s.url;
+            document.getElementById('sampleViews').value = s.views || 0;
+            document.getElementById('sampleLikes').value = s.likes || 0;
+            document.getElementById('sampleFormHeading').textContent = 'सॅम्पल एडिट करा';
+            document.getElementById('sampleSubmitBtn').textContent = 'बदल सेव्ह करा ✓';
+            document.getElementById('cancelSampleEditBtn').classList.remove('hidden');
+            document.getElementById('sampleTitle').focus();
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-sample]');
+        if (delBtn) {
+          const id = delBtn.dataset.delSample;
+          openConfirm('हे सॅम्पल नक्की डिलीट करायचे का?', () => {
+            appData.samples = appData.samples.filter(s => s.id !== id);
+            persistAppData();
+            renderAll();
+            showToast('सॅम्पल डिलीट झाले');
+          });
+        }
+      });
+
+      // Categories Actions
+      document.getElementById('addCategoryBtn').addEventListener('click', () => {
+        const input = document.getElementById('newCategoryInput');
+        const val = input.value.trim();
+        if (!val) return;
+        if (appData.categories.includes(val)) {
+          showToast('ही कॅटेगरी आधीपासून आहे', 'error');
+          return;
+        }
+        appData.categories.push(val);
+        input.value = '';
+        persistAppData();
+        renderAll();
+        showToast('नवीन कॅटेगरी जोडली! ✓');
+      });
+
+      document.getElementById('adminCategoryList').addEventListener('click', (e) => {
+        const up = e.target.closest('[data-cat-up]');
+        if (up) {
+          const i = parseInt(up.dataset.catUp, 10);
+          if (i > 1) {
+            [appData.categories[i - 1], appData.categories[i]] = [appData.categories[i], appData.categories[i - 1]];
+            persistAppData();
+            renderAll();
+          }
+          return;
+        }
+        const dn = e.target.closest('[data-cat-down]');
+        if (dn) {
+          const i = parseInt(dn.dataset.catDown, 10);
+          if (i < appData.categories.length - 1) {
+            [appData.categories[i + 1], appData.categories[i]] = [appData.categories[i], appData.categories[i + 1]];
+            persistAppData();
+            renderAll();
+          }
+          return;
+        }
+        const del = e.target.closest('[data-cat-del]');
+        if (del) {
+          const i = parseInt(del.dataset.catDel, 10);
+          const catName = appData.categories[i];
+          openConfirm(`"${catName}" कॅटेगरी डिलीट करायची का?`, () => {
+            appData.categories.splice(i, 1);
+            if (activeCategory === catName) activeCategory = 'All';
+            persistAppData();
+            renderAll();
+            showToast('कॅटेगरी डिलीट झाली');
+          });
+        }
+      });
+
+      // Offer, Studio & Testimonials
+      document.getElementById('saveOfferBtn').addEventListener('click', () => {
+        appData.offer.enabled = document.getElementById('offerEnabledToggle').checked;
+        appData.offer.title = document.getElementById('offerBannerTitle').value.trim();
+        appData.offer.sub = document.getElementById('offerBannerSub').value.trim();
+        appData.offer.bannerImg = document.getElementById('offerBannerImgUrl').value.trim();
+        appData.offer.views = parseInt(document.getElementById('offerBannerViews').value, 10) || 3480;
+        persistAppData();
+        renderOfferBanner();
+        safeLucide();
+        showToast('ऑफर बॅनर सेव्ह झाला! ✓');
+      });
+
+      document.getElementById('saveStudioBtn').addEventListener('click', () => {
+        appData.studio.location = document.getElementById('studioLocationInput').value.trim() || appData.studio.location;
+        const phone = document.getElementById('studioPhoneInput').value.replace(/\D/g, '');
+        if (phone.length >= 10) {
+          appData.studio.phone = phone.slice(-10);
+          appData.studio.whatsapp = phone.length === 10 ? '91' + phone : phone;
+        }
+        appData.studio.tagline = document.getElementById('studioTaglineInput').value.trim() || appData.studio.tagline;
+        appData.studio.appUrl = document.getElementById('studioAppUrlInput').value.trim() || appData.studio.appUrl;
+        persistAppData();
+        renderAll();
+        showToast('स्टुडिओ माहिती सेव्ह झाली! ✓');
+      });
+
+      document.getElementById('addReviewBtn').addEventListener('click', () => {
+        const author = document.getElementById('newReviewAuthor').value.trim();
+        const quote = document.getElementById('newReviewQuote').value.trim();
+        if (!author || !quote) {
+          showToast('नाव आणि अभिप्राय दोन्ही टाका', 'error');
+          return;
+        }
+        appData.testimonials.push({ id: 't_' + Date.now(), stars: 5, author, quote });
+        document.getElementById('newReviewAuthor').value = '';
+        document.getElementById('newReviewQuote').value = '';
+        persistAppData();
+        renderAll();
+        showToast('नवीन ग्राहक अनुभव जोडला! ✓');
+      });
+
+      document.getElementById('adminTestimonialList').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-review]');
+        if (del) {
+          const i = parseInt(del.dataset.delReview, 10);
+          appData.testimonials.splice(i, 1);
+          persistAppData();
+          renderAll();
+          showToast('अभिप्राय डिलीट झाला');
+        }
+      });
+
+      // Social Links
+      document.getElementById('saveSocialsBtn').addEventListener('click', () => {
+        appData.socials.wa_comm = document.getElementById('link_wa_comm').value.trim();
+        appData.socials.wa_chan = document.getElementById('link_wa_chan').value.trim();
+        appData.socials.yt = document.getElementById('link_yt').value.trim();
+        appData.socials.insta = document.getElementById('link_insta').value.trim();
+        appData.socials.fb = document.getElementById('link_fb').value.trim();
+        persistAppData();
+        renderSocialIconsBar();
+        safeLucide();
+        showToast('सर्व सोशल लिंक्स सेव्ह झाल्या! ✓');
+      });
+
+      // Publish, Backup, PIN, Reset
+      document.getElementById('downloadUpdatedHtmlBtn').addEventListener('click', downloadUpdatedIndexHtml);
+      document.getElementById('adminQuickPublishTopBtn').addEventListener('click', downloadUpdatedIndexHtml);
+      document.getElementById('dashDownloadHtmlBtn').addEventListener('click', downloadUpdatedIndexHtml);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJsonBackup);
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed.samples) || !Array.isArray(parsed.categories)) {
+              throw new Error('Invalid JSON');
+            }
+            appData = { ...deepClone(INITIAL_APP_DATA), ...parsed };
+            persistAppData();
+            renderAll();
+            showToast('बॅकअप यशस्वीरित्या रिस्टोअर झाला! ✓');
+          } catch (err) {
+            showToast('चुकीची JSON बॅकअप फाईल!', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('saveNewPinBtn').addEventListener('click', () => {
+        const np = document.getElementById('newPinInput').value.trim();
+        if (np.length < 4) {
+          showToast('किमान 4 अंकी PIN टाका', 'error');
+          return;
+        }
+        appData.pin = np;
+        document.getElementById('newPinInput').value = '';
+        persistAppData();
+        showToast('नवीन PIN सेव्ह झाला! ✓');
+      });
+
+      document.getElementById('resetDefaultDataBtn').addEventListener('click', () => {
+        openConfirm('सर्व लोकल बदल काढून डिफॉल्ट डेटा परत आणायचा का?', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          appData = deepClone(INITIAL_APP_DATA);
+          hasLocalChanges = false;
+          renderAll();
+          showToast('डिफॉल्ट डेटा परत आणला! ✓');
+        });
+      });
     }
 
-    function saveOfferSettings() {
-      offerSettings.title = document.getElementById('offerBannerTitle').value;
-      offerSettings.sub = document.getElementById('offerBannerSub').value;
-      offerSettings.bannerImg = document.getElementById('offerBannerImgUrl').value;
-      localStorage.setItem('ktimes_offer_db', JSON.stringify(offerSettings));
-      renderOfferBanner();
-      alert('ऑफर सेव्ह झाली!');
-    }
-
-    function saveSocialLinks() {
-      socialLinks.wa_comm = document.getElementById('link_wa_comm').value;
-      socialLinks.wa_chan = document.getElementById('link_wa_chan').value;
-      socialLinks.yt = document.getElementById('link_yt').value;
-      socialLinks.insta = document.getElementById('link_insta').value;
-      socialLinks.fb = document.getElementById('link_fb').value;
-      localStorage.setItem('ktimes_socials_db', JSON.stringify(socialLinks));
-      renderSocialIconsBar();
-      alert('सोशल लिंक्स सेव्ह झाल्या!');
-    }
-
-    function handleSaveSample(e) {
-      e.preventDefault();
-      const newSample = {
-        id: 's_' + Date.now(),
-        title: document.getElementById('sampleTitle').value,
-        category: document.getElementById('sampleCategory').value,
-        tag: 'New',
-        url: document.getElementById('sampleUrl').value,
-        views: 1200,
-        likes: 45,
-        date: new Date().toISOString().split('T')[0]
-      };
-      const list = getStoredSamples();
-      list.unshift(newSample);
-      saveStoredSamples(list);
-      alert('सॅम्पल पब्लिश झाले!');
-      closeAdminModal();
-    }
-
-    function deleteSample(id) {
-      if (confirm('डिलीट करायचे आहे का?')) {
-        const list = getStoredSamples().filter(s => s.id !== id);
-        saveStoredSamples(list);
-      }
-    }
-
-    function triggerAppUpdate() {
-      localStorage.clear();
-      window.location.reload(true);
-    }
-
-    function installKtimesApp() {
-      alert("मोबाईलवर ॲप इन्स्टॉल करण्यासाठी ब्राऊझरच्या मेनूवरून 'Add to Home screen' किंवा 'Install App' निवडा.");
-    }
-
+    // ---------- INIT ----------
     window.addEventListener('DOMContentLoaded', () => {
-      renderSocialIconsBar();
-      renderOfferBanner();
-      renderCategoryTabs();
-      renderSamples();
+      bindEvents();
+      renderAll();
+      updateInstallButtonsUI();
+      registerServiceWorker();
     });
   </script>
 </body>
